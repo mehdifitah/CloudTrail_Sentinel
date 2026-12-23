@@ -1,0 +1,597 @@
+{
+  "test_dataset": {
+    "total_events": 2164,
+    "total_windows": 985,
+    "benign_windows": 970,
+    "malicious_windows": 15,
+    "identities": 10,
+    "total_incidents": 9
+  },
+  "models": {
+    "heuristic_rules": {
+      "threshold": 45.0,
+      "accuracy": 0.998,
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1_score": 0.9375,
+      "false_positive_rate": 0.0021,
+      "confusion_matrix": {
+        "tn": 968,
+        "fp": 2,
+        "fn": 0,
+        "tp": 15,
+        "matrix": [
+          [
+            968,
+            2
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      "scenario_recall": {
+        "compromised_credentials": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "persistence_defense_evasion": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "privilege_escalation": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        }
+      },
+      "identity_fpr": {
+        "alice.admin": {
+          "benign_windows": 106,
+          "false_positives": 2,
+          "false_positive_rate": 0.0189
+        },
+        "audit-readonly-role": {
+          "benign_windows": 119,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "backup-service-role": {
+          "benign_windows": 64,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "bob.admin": {
+          "benign_windows": 105,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "charlie.dev": {
+          "benign_windows": 103,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "ci-deploy-role": {
+          "benign_windows": 150,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "diana.dev": {
+          "benign_windows": 102,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "evan.dev": {
+          "benign_windows": 106,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "fatima.dev": {
+          "benign_windows": 113,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "root": {
+          "benign_windows": 2,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        }
+      },
+      "detection_delay": {
+        "detected_instances": 9,
+        "total_instances": 9,
+        "missed_instances_count": 0,
+        "mean_delay_minutes": 8.54,
+        "median_delay_minutes": 8.87,
+        "min_delay_minutes": 1.8,
+        "max_delay_minutes": 14.0,
+        "missed_incidents": [],
+        "incidents": [
+          {
+            "instance_id": "compromised_credentials_09",
+            "scenario_id": "compromised_credentials",
+            "actor": "bob.admin",
+            "first_malicious_time": "2026-01-12T04:13:12Z",
+            "first_alert_window_end": "2026-01-12T04:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 1.8,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "compromised_credentials_10",
+            "scenario_id": "compromised_credentials",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-13T01:16:00Z",
+            "first_alert_window_end": "2026-01-13T01:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 14.0,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "compromised_credentials_11",
+            "scenario_id": "compromised_credentials",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-14T21:18:12Z",
+            "first_alert_window_end": "2026-01-14T21:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.8,
+            "max_risk_score": 98.0
+          },
+          {
+            "instance_id": "persistence_defense_evasion_09",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-12T03:17:12Z",
+            "first_alert_window_end": "2026-01-12T03:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 12.8,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "persistence_defense_evasion_10",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-13T13:09:07Z",
+            "first_alert_window_end": "2026-01-13T13:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 5.88,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "persistence_defense_evasion_11",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-14T22:06:08Z",
+            "first_alert_window_end": "2026-01-14T22:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 8.87,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "privilege_escalation_09",
+            "scenario_id": "privilege_escalation",
+            "actor": "fatima.dev",
+            "first_malicious_time": "2026-01-12T13:12:02Z",
+            "first_alert_window_end": "2026-01-12T13:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 2.97,
+            "max_risk_score": 89.0
+          },
+          {
+            "instance_id": "privilege_escalation_10",
+            "scenario_id": "privilege_escalation",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-13T21:38:10Z",
+            "first_alert_window_end": "2026-01-13T21:45:00Z",
+            "detected": true,
+            "detection_delay_minutes": 6.83,
+            "max_risk_score": 56.0
+          },
+          {
+            "instance_id": "privilege_escalation_11",
+            "scenario_id": "privilege_escalation",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-14T17:18:07Z",
+            "first_alert_window_end": "2026-01-14T17:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.88,
+            "max_risk_score": 100.0
+          }
+        ]
+      }
+    },
+    "isolation_forest": {
+      "threshold": 71.0,
+      "accuracy": 0.997,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1_score": 0.8889,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 970,
+        "fp": 0,
+        "fn": 3,
+        "tp": 12,
+        "matrix": [
+          [
+            970,
+            0
+          ],
+          [
+            3,
+            12
+          ]
+        ]
+      },
+      "scenario_recall": {
+        "compromised_credentials": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "persistence_defense_evasion": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "privilege_escalation": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        }
+      },
+      "identity_fpr": {
+        "alice.admin": {
+          "benign_windows": 106,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "audit-readonly-role": {
+          "benign_windows": 119,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "backup-service-role": {
+          "benign_windows": 64,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "bob.admin": {
+          "benign_windows": 105,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "charlie.dev": {
+          "benign_windows": 103,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "ci-deploy-role": {
+          "benign_windows": 150,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "diana.dev": {
+          "benign_windows": 102,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "evan.dev": {
+          "benign_windows": 106,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "fatima.dev": {
+          "benign_windows": 113,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "root": {
+          "benign_windows": 2,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        }
+      },
+      "detection_delay": {
+        "detected_instances": 9,
+        "total_instances": 9,
+        "missed_instances_count": 0,
+        "mean_delay_minutes": 13.54,
+        "median_delay_minutes": 12.8,
+        "min_delay_minutes": 6.83,
+        "max_delay_minutes": 20.88,
+        "missed_incidents": [],
+        "incidents": [
+          {
+            "instance_id": "compromised_credentials_09",
+            "scenario_id": "compromised_credentials",
+            "actor": "bob.admin",
+            "first_malicious_time": "2026-01-12T04:13:12Z",
+            "first_alert_window_end": "2026-01-12T04:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 16.8,
+            "max_risk_score": 83.09
+          },
+          {
+            "instance_id": "compromised_credentials_10",
+            "scenario_id": "compromised_credentials",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-13T01:16:00Z",
+            "first_alert_window_end": "2026-01-13T01:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 14.0,
+            "max_risk_score": 82.37
+          },
+          {
+            "instance_id": "compromised_credentials_11",
+            "scenario_id": "compromised_credentials",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-14T21:18:12Z",
+            "first_alert_window_end": "2026-01-14T21:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.8,
+            "max_risk_score": 84.46
+          },
+          {
+            "instance_id": "persistence_defense_evasion_09",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-12T03:17:12Z",
+            "first_alert_window_end": "2026-01-12T03:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 12.8,
+            "max_risk_score": 93.07
+          },
+          {
+            "instance_id": "persistence_defense_evasion_10",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-13T13:09:07Z",
+            "first_alert_window_end": "2026-01-13T13:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 20.88,
+            "max_risk_score": 85.85
+          },
+          {
+            "instance_id": "persistence_defense_evasion_11",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-14T22:06:08Z",
+            "first_alert_window_end": "2026-01-14T22:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 8.87,
+            "max_risk_score": 86.1
+          },
+          {
+            "instance_id": "privilege_escalation_09",
+            "scenario_id": "privilege_escalation",
+            "actor": "fatima.dev",
+            "first_malicious_time": "2026-01-12T13:12:02Z",
+            "first_alert_window_end": "2026-01-12T13:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 17.97,
+            "max_risk_score": 85.43
+          },
+          {
+            "instance_id": "privilege_escalation_10",
+            "scenario_id": "privilege_escalation",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-13T21:38:10Z",
+            "first_alert_window_end": "2026-01-13T21:45:00Z",
+            "detected": true,
+            "detection_delay_minutes": 6.83,
+            "max_risk_score": 79.72
+          },
+          {
+            "instance_id": "privilege_escalation_11",
+            "scenario_id": "privilege_escalation",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-14T17:18:07Z",
+            "first_alert_window_end": "2026-01-14T17:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.88,
+            "max_risk_score": 86.11
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "threshold": 56.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 970,
+        "fp": 0,
+        "fn": 0,
+        "tp": 15,
+        "matrix": [
+          [
+            970,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      "scenario_recall": {
+        "compromised_credentials": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "persistence_defense_evasion": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        },
+        "privilege_escalation": {
+          "detected_instances": 3,
+          "total_instances": 3,
+          "recall": 1.0
+        }
+      },
+      "identity_fpr": {
+        "alice.admin": {
+          "benign_windows": 106,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "audit-readonly-role": {
+          "benign_windows": 119,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "backup-service-role": {
+          "benign_windows": 64,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "bob.admin": {
+          "benign_windows": 105,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "charlie.dev": {
+          "benign_windows": 103,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "ci-deploy-role": {
+          "benign_windows": 150,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "diana.dev": {
+          "benign_windows": 102,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "evan.dev": {
+          "benign_windows": 106,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "fatima.dev": {
+          "benign_windows": 113,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        },
+        "root": {
+          "benign_windows": 2,
+          "false_positives": 0,
+          "false_positive_rate": 0.0
+        }
+      },
+      "detection_delay": {
+        "detected_instances": 9,
+        "total_instances": 9,
+        "missed_instances_count": 0,
+        "mean_delay_minutes": 8.54,
+        "median_delay_minutes": 8.87,
+        "min_delay_minutes": 1.8,
+        "max_delay_minutes": 14.0,
+        "missed_incidents": [],
+        "incidents": [
+          {
+            "instance_id": "compromised_credentials_09",
+            "scenario_id": "compromised_credentials",
+            "actor": "bob.admin",
+            "first_malicious_time": "2026-01-12T04:13:12Z",
+            "first_alert_window_end": "2026-01-12T04:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 1.8,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "compromised_credentials_10",
+            "scenario_id": "compromised_credentials",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-13T01:16:00Z",
+            "first_alert_window_end": "2026-01-13T01:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 14.0,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "compromised_credentials_11",
+            "scenario_id": "compromised_credentials",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-14T21:18:12Z",
+            "first_alert_window_end": "2026-01-14T21:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.8,
+            "max_risk_score": 99.5
+          },
+          {
+            "instance_id": "persistence_defense_evasion_09",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-12T03:17:12Z",
+            "first_alert_window_end": "2026-01-12T03:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 12.8,
+            "max_risk_score": 100.0
+          },
+          {
+            "instance_id": "persistence_defense_evasion_10",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "diana.dev",
+            "first_malicious_time": "2026-01-13T13:09:07Z",
+            "first_alert_window_end": "2026-01-13T13:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 5.88,
+            "max_risk_score": 96.38
+          },
+          {
+            "instance_id": "persistence_defense_evasion_11",
+            "scenario_id": "persistence_defense_evasion",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-14T22:06:08Z",
+            "first_alert_window_end": "2026-01-14T22:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 8.87,
+            "max_risk_score": 99.16
+          },
+          {
+            "instance_id": "privilege_escalation_09",
+            "scenario_id": "privilege_escalation",
+            "actor": "fatima.dev",
+            "first_malicious_time": "2026-01-12T13:12:02Z",
+            "first_alert_window_end": "2026-01-12T13:15:00Z",
+            "detected": true,
+            "detection_delay_minutes": 2.97,
+            "max_risk_score": 99.5
+          },
+          {
+            "instance_id": "privilege_escalation_10",
+            "scenario_id": "privilege_escalation",
+            "actor": "ci-deploy-role",
+            "first_malicious_time": "2026-01-13T21:38:10Z",
+            "first_alert_window_end": "2026-01-13T21:45:00Z",
+            "detected": true,
+            "detection_delay_minutes": 6.83,
+            "max_risk_score": 98.87
+          },
+          {
+            "instance_id": "privilege_escalation_11",
+            "scenario_id": "privilege_escalation",
+            "actor": "charlie.dev",
+            "first_malicious_time": "2026-01-14T17:18:07Z",
+            "first_alert_window_end": "2026-01-14T17:30:00Z",
+            "detected": true,
+            "detection_delay_minutes": 11.88,
+            "max_risk_score": 99.28
+          }
+        ]
+      }
+    }
+  }
+}

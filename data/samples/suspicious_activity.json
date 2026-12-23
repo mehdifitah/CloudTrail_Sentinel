@@ -1,0 +1,3650 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "eventID": "d93c59b9-4c79-48a7-be03-03991f231d83",
+      "eventTime": "2026-01-21T01:03:09Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-180",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-180",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.111",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "3ca7ffe2-6abf-4005-be7c-0f4d04e81a67",
+      "eventTime": "2026-01-21T01:07:59Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:nightly-backup-734",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/nightly-backup-734",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.112",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "backup-service-role-session-91"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/backup-service-role-session-91"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "dab74dda-ce27-4a9a-82e6-e7400e44d60f",
+      "eventTime": "2026-01-21T01:10:46Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-812",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.111",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "bcc94aa3-7fa5-40dc-a2b2-f2cc3a339388",
+      "eventTime": "2026-01-21T01:27:05Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "822a2efc-fbc4-430c-9012-163f884aa391",
+      "eventTime": "2026-01-21T01:28:07Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAttachedUserPolicies",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d6c77d3d-c049-4d7a-8f24-4cd5d688d74a",
+      "eventTime": "2026-01-21T01:28:53Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListPolicies",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f2109eaf-be37-431a-8b9d-19a441c5e9ba",
+      "eventTime": "2026-01-21T01:29:56Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetAccountAuthorizationDetails",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "a768fab0-4954-4660-859c-886a48d432e1",
+      "eventTime": "2026-01-21T01:30:44Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "audit-readonly-role",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "cabf857e-05c1-41ea-b165-178b046c545a",
+      "eventTime": "2026-01-21T01:31:40Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "fe26356b-e879-4a7a-a362-a7f00c3bb44c",
+      "eventTime": "2026-01-21T01:32:40Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutUserPolicy",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev",
+        "policyName": "CustomInlineRoleAccess"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f5e8e1fb-258a-440b-8408-764cc556a59c",
+      "eventTime": "2026-01-21T01:33:41Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreatePolicyVersion",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "policyArn": "arn:aws:iam::123456789012:policy/AppDeveloperPolicy",
+        "setAsDefault": true
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e2adb9ea-2f6f-4ac2-84fc-72da14195810",
+      "eventTime": "2026-01-21T01:34:35Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "elevated-session"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/elevated-session"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "a908a5cb-a6ba-46eb-8cab-8b2c95a48f8f",
+      "eventTime": "2026-01-21T01:35:34Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "7b765c14-febb-47a3-aa36-918e792ce268",
+      "eventTime": "2026-01-21T01:36:25Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "203.0.113.119",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "20ef07cf-599c-4833-ad8b-415a1e16f7e5",
+      "eventTime": "2026-01-21T02:42:45Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-633",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-633",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.112",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "backup-service-role-session-90"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/backup-service-role-session-90"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "4407fb7f-a7d3-420f-9978-029fb6e710b7",
+      "eventTime": "2026-01-21T03:13:33Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-594",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-594",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.112",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "bb14617f-e78d-45c4-b3a9-f4d9446a1b62",
+      "eventTime": "2026-01-21T03:28:01Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-783",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-783",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.111",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "b0b6a177-c807-41e4-85ab-13e5703ed317",
+      "eventTime": "2026-01-21T04:41:55Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:nightly-backup-396",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/nightly-backup-396",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.112",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e9f22e7f-3659-4292-9088-d765da95eee4",
+      "eventTime": "2026-01-21T04:46:49Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-626",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-626",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.111",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "57037ee1-f9ff-4cb9-b88a-fbad3adf61d6",
+      "eventTime": "2026-01-21T05:19:16Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEBACKUP08:snapshot-worker-124",
+        "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/snapshot-worker-124",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEBACKUP08",
+            "arn": "arn:aws:iam::123456789012:role/backup-service-role",
+            "accountId": "123456789012",
+            "userName": "backup-service-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.112",
+      "userAgent": "Boto3/1.34.51 (BackupScheduler)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f5ff084c-b1d3-4bed-ba19-8973282a49ee",
+      "eventTime": "2026-01-21T06:38:54Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:compliance-check-115",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/compliance-check-115",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.121",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e9d2c49c-a5d7-43b4-9ffe-22946c90a31c",
+      "eventTime": "2026-01-21T07:19:42Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-816",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-816",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "ci-deploy-role-session-90"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/ci-deploy-role-session-90"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "a0aa615b-7fea-4ec3-98eb-33c5773f1408",
+      "eventTime": "2026-01-21T07:27:46Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.40",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "fatima.dev-session-57"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/fatima.dev-session-57"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "a8753cb7-5a61-4beb-9fc0-16c899eda44b",
+      "eventTime": "2026-01-21T07:32:52Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-904",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-904",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5484a0be-efc7-46d6-9ace-76f041fb1f7e",
+      "eventTime": "2026-01-21T08:09:26Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "fatima.dev-session-43"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/fatima.dev-session-43"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "64ba4d43-70e9-4f0c-9a40-dfb1d6daef19",
+      "eventTime": "2026-01-21T08:12:03Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "40beb1be-26fc-4fc0-bde8-d680f3f1224b",
+      "eventTime": "2026-01-21T08:13:36Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.21",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "7a16815a-486b-4abf-9309-6fe477751c11",
+      "eventTime": "2026-01-21T08:21:13Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-410",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-410",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "23b469b0-00dc-4936-abe9-fa8e0503c0e7",
+      "eventTime": "2026-01-21T08:23:14Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleName": "backup-service-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "c3a121d8-c8f0-4e2d-8c2f-08880ecf7bff",
+      "eventTime": "2026-01-21T08:32:02Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-930",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-930",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.101",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "de53c42c-6c90-4ffb-b87b-06e19f4589a5",
+      "eventTime": "2026-01-21T08:36:31Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:release-pipeline-336",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/release-pipeline-336",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "493f1986-f090-4f99-bc80-1fa39433524f",
+      "eventTime": "2026-01-21T08:45:40Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Console",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "ci-deploy-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5597e22a-6895-4a78-b472-dd1cb955b0ba",
+      "eventTime": "2026-01-21T09:07:31Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.12",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5740a840-e704-4087-bfc1-b0b5db262256",
+      "eventTime": "2026-01-21T09:18:22Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:release-pipeline-453",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/release-pipeline-453",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.101",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "backup-service-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "94be84a0-a659-4745-88be-88061e74cd60",
+      "eventTime": "2026-01-21T09:23:02Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-927",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-927",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "ci-deploy-role-session-27"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/ci-deploy-role-session-27"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "51bc88d5-ce99-48ff-8fbf-87a5dff31f54",
+      "eventTime": "2026-01-21T09:28:35Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "charlie.dev-session-26"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/charlie.dev-session-26"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "3f789a85-5b72-450a-bea0-f5a76fb39639",
+      "eventTime": "2026-01-21T09:44:59Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "diana.dev-session-10"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/diana.dev-session-10"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "4ce98c05-6f33-4f9b-b750-9863fdd18633",
+      "eventTime": "2026-01-21T09:49:47Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.22",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f4c31d05-b959-4557-8665-46bcbb22bf9d",
+      "eventTime": "2026-01-21T09:54:25Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "fatima.dev-session-23"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/fatima.dev-session-23"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "0bce2eb7-eac7-4989-9f76-af5bd8b5dfd7",
+      "eventTime": "2026-01-21T10:08:45Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "ad4dad6d-31f2-4207-8238-2802de132907",
+      "eventTime": "2026-01-21T10:08:51Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.21",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "diana.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "8042703f-0406-4837-b355-89d256ee7ea1",
+      "eventTime": "2026-01-21T10:22:38Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.31",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "3c5a25e6-570a-4cff-a0e2-e9e71747e70a",
+      "eventTime": "2026-01-21T10:44:11Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "424aa924-0e93-491e-95c2-16a1185c4a57",
+      "eventTime": "2026-01-21T10:44:13Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:release-pipeline-253",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/release-pipeline-253",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.101",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "03a45672-4a83-4338-b8c7-f2a7a2fb3154",
+      "eventTime": "2026-01-21T10:56:18Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-156",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-156",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.101",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d86dc775-3a9a-4e74-84f6-6b7cfa2fdae8",
+      "eventTime": "2026-01-21T11:02:09Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "errorCode": "Failed authentication",
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e0530da4-a73d-4fa8-97e7-54211744e4ee",
+      "eventTime": "2026-01-21T11:02:25Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "errorCode": "Failed authentication",
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "4e0aeb4f-0ab5-4dd3-a9ed-2f01cf6ec8fa",
+      "eventTime": "2026-01-21T11:02:53Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "errorCode": "Failed authentication",
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "37954376-3b5d-47d4-a1f6-25fb77e6009b",
+      "eventTime": "2026-01-21T11:03:15Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e011a97a-0c36-414d-9304-643cd4c236c7",
+      "eventTime": "2026-01-21T11:03:46Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "GetCallerIdentity",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "afed3e73-3722-4000-b67d-7234d44e8c72",
+      "eventTime": "2026-01-21T11:04:06Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5f93382b-e695-412a-a29a-6da2b07770d2",
+      "eventTime": "2026-01-21T11:04:39Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f1b242b3-a8de-4f40-beb3-694838d5ac46",
+      "eventTime": "2026-01-21T11:05:07Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "9b3bb08e-f301-49f6-a5bb-67b55ee6d6b9",
+      "eventTime": "2026-01-21T11:05:29Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketAcl",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "3e95dccc-37b8-42e5-b41f-651f7995fd6a",
+      "eventTime": "2026-01-21T11:05:57Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetAccountAuthorizationDetails",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "6144515b-62f6-4dde-8e21-a19ae7ea45d7",
+      "eventTime": "2026-01-21T11:06:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "77b536ad-d007-4a06-82eb-364b78c8fa8b",
+      "eventTime": "2026-01-21T11:06:36Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAccessKeys",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "alice.admin"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "7951b215-0ee3-4a3d-b0ed-309945e14546",
+      "eventTime": "2026-01-21T11:06:49Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X) Console",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleName": "audit-readonly-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e11d5663-5ebe-4b54-bb93-21cf740813ca",
+      "eventTime": "2026-01-21T11:07:06Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAttachedUserPolicies",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "alice.admin"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "629bd5a7-8be4-4ed2-811e-2fa3058e9333",
+      "eventTime": "2026-01-21T11:07:35Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "dc177531-2088-4321-96ec-9cb3208a370b",
+      "eventTime": "2026-01-21T11:07:55Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "b16f8860-dccd-43d1-a5ea-c60c0a2d5845",
+      "eventTime": "2026-01-21T11:08:21Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "probe-session"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "85384236-f87e-42b7-a0d6-5ab46b4bd5bd",
+      "eventTime": "2026-01-21T11:08:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "203.0.113.177",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d65ce871-d259-41c0-bb63-d9e5d26d945c",
+      "eventTime": "2026-01-21T11:09:48Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAttachedUserPolicies",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "alice.admin"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "85397011-15d6-4e98-a234-582a75fa200f",
+      "eventTime": "2026-01-21T11:10:43Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "eb8b2e30-fc24-4cac-9af0-45a08487dd3b",
+      "eventTime": "2026-01-21T11:15:08Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "2f3188ea-e163-44ff-8345-10886e06ae2a",
+      "eventTime": "2026-01-21T11:18:59Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "alice.admin-session-44"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/alice.admin-session-44"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d475af17-2a7e-4c93-a041-2ed505a00536",
+      "eventTime": "2026-01-21T11:34:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "roleName": "backup-service-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d2bca676-f049-47bb-a437-7c32d4e27ea4",
+      "eventTime": "2026-01-21T11:46:22Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "311e5e57-96cf-41bc-9594-fd41d890ad70",
+      "eventTime": "2026-01-21T11:53:23Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d8c887e7-9b45-4ed0-8b7a-20cd258ce435",
+      "eventTime": "2026-01-21T11:55:04Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "alice.admin"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "b4f49e2a-d7db-45a3-b07c-d804d2be48f8",
+      "eventTime": "2026-01-21T11:58:14Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Terraform/1.7.5 aws-sdk-go/1.50.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "audit-readonly-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "21c9df1f-e9a4-48e4-81d5-d95983a9d2c6",
+      "eventTime": "2026-01-21T12:12:22Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "3c8cc9d1-b496-4ac3-8222-aa8b72141ac9",
+      "eventTime": "2026-01-21T12:13:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "203.0.113.44",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "2fea0834-d213-4bf2-a98f-4829c1c41393",
+      "eventTime": "2026-01-21T12:13:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "203.0.113.44",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "7fff36c5-c9f0-4183-a588-8cb4666c4b21",
+      "eventTime": "2026-01-21T12:14:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "203.0.113.44",
+      "userAgent": "Terraform/1.7.5 aws-sdk-go/1.50.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "c040f806-7038-4e85-a0cb-d78cc8aca2d8",
+      "eventTime": "2026-01-21T12:15:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "203.0.113.44",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "userName": "bob.admin"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "31aa1658-1384-4b06-84c3-27d8eee4303d",
+      "eventTime": "2026-01-21T12:15:05Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "73dfa9bb-af4c-4d5f-afa3-0a2cd25218a4",
+      "eventTime": "2026-01-21T12:15:53Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1496fc36-c7b9-412b-8023-2da09300c6db",
+      "eventTime": "2026-01-21T12:21:13Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Console",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "518baf71-540d-4532-9ef8-9646cfe140a9",
+      "eventTime": "2026-01-21T12:35:18Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-919",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-919",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "ci-deploy-role-session-33"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/ci-deploy-role-session-33"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e4025fa1-829e-46f7-a46d-b3e15421f0e8",
+      "eventTime": "2026-01-21T12:40:37Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "31394b64-3f7e-4095-8dee-681437243cb1",
+      "eventTime": "2026-01-21T13:00:21Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.40",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "783f991d-094b-40ba-ba23-4465c352b554",
+      "eventTime": "2026-01-21T13:08:14Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "022f2e61-b821-43cc-bca9-d06b6be8ef04",
+      "eventTime": "2026-01-21T13:08:16Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Console",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "8c05df00-46eb-4d03-a43d-fe6b11a27433",
+      "eventTime": "2026-01-21T13:18:03Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.31",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "evan.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "219ea7f0-580f-4bf7-a7da-5ca49aec5ef9",
+      "eventTime": "2026-01-21T13:34:40Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.30",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "evan.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1070d3c8-a487-4287-a3c7-e7db405db8cb",
+      "eventTime": "2026-01-21T13:38:18Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "evan.dev-session-11"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/evan.dev-session-11"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "9b982f6b-b9b3-454e-a979-6a0627d2eff8",
+      "eventTime": "2026-01-21T13:42:06Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.21",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X) Console",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "841c4812-de15-4dbc-baa8-e77678d4dcdf",
+      "eventTime": "2026-01-21T13:48:33Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.40",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "50933fb4-8b35-4684-a602-e924001058e2",
+      "eventTime": "2026-01-21T13:53:31Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.12",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "021b5487-257d-40ca-96d7-3db42fcd2cbb",
+      "eventTime": "2026-01-21T13:53:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "c23dcd96-cb20-4809-aec1-5ac45f4bd975",
+      "eventTime": "2026-01-21T14:06:28Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.21",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "diana.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "b9a618e5-16c4-46ea-8ed3-c4739b709fd7",
+      "eventTime": "2026-01-21T14:12:37Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "6050b444-d4f8-4408-bce5-1bce79884fbf",
+      "eventTime": "2026-01-21T14:17:47Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Darwin/23.3",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "f23b30a9-6623-4ddd-b504-da7a25eb9c5f",
+      "eventTime": "2026-01-21T14:18:08Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X) Console",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "cae73a35-ccb1-44ca-b678-c9b39d7424e6",
+      "eventTime": "2026-01-21T14:29:55Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "fatima.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "bc217653-44b5-4cde-9d56-5541e5619f14",
+      "eventTime": "2026-01-21T14:31:25Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "ed7cccc8-35f2-4709-9529-edf3d155ed97",
+      "eventTime": "2026-01-21T14:49:46Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "9bb16117-9f9f-478d-be6c-0a86b9f442f7",
+      "eventTime": "2026-01-21T14:59:54Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.32",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+        "roleSessionName": "evan.dev-session-80"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/evan.dev-session-80"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "2b42bf15-f395-4a5d-825a-12d00535f5e6",
+      "eventTime": "2026-01-21T15:15:28Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.21",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X) Console",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "diana.dev-session-37"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/diana.dev-session-37"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "ee9a6e68-03ac-4306-b261-ce6389d039f0",
+      "eventTime": "2026-01-21T15:34:06Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:audit-scan-446",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/audit-scan-446",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.121",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/backup-service-role",
+        "roleSessionName": "audit-readonly-role-session-87"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/backup-service-role/audit-readonly-role-session-87"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "58f2c591-0881-430b-8e22-d01da41a5f43",
+      "eventTime": "2026-01-21T15:35:56Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-433",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-433",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "ci-deploy-role-session-25"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/ci-deploy-role-session-25"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5942de9e-3b03-4452-843b-ba358a42d18f",
+      "eventTime": "2026-01-21T15:38:56Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.20",
+      "userAgent": "Terraform/1.7.5 aws-sdk-go/1.50.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "4230fd1c-1fb4-4f34-bf4b-4fd09bc84373",
+      "eventTime": "2026-01-21T15:58:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:audit-scan-392",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/audit-scan-392",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.122",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d08c110a-cd4e-4d32-87ef-61d9148104f5",
+      "eventTime": "2026-01-21T16:03:24Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:audit-scan-645",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/audit-scan-645",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.122",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "fe1605b0-dee0-48f0-8b8d-298856c89dbe",
+      "eventTime": "2026-01-21T16:03:45Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-407",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-407",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1d6f91ce-65c3-4b88-b6ad-f735ba6f93b7",
+      "eventTime": "2026-01-21T16:06:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "e531c540-d61d-4188-8b5e-799587d2a9bf",
+      "eventTime": "2026-01-21T16:11:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "33f4d22f-4a7a-4b4c-a545-14362660cd98",
+      "eventTime": "2026-01-21T16:20:28Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "22a4add1-5c26-4346-a61d-005be91ada6a",
+      "eventTime": "2026-01-21T16:23:45Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "d395c7a7-545f-4e54-a254-d1f4d4adc1c7",
+      "eventTime": "2026-01-21T16:24:34Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "bc7063ac-cab5-484d-b942-7edcc520e979",
+      "eventTime": "2026-01-21T16:26:41Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-301",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-301",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "roleName": "audit-readonly-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "846a9e85-2bb3-4e26-bc30-1eaf4fb4345b",
+      "eventTime": "2026-01-21T16:27:30Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEDIANA004",
+        "arn": "arn:aws:iam::123456789012:user/diana.dev",
+        "accountId": "123456789012",
+        "userName": "diana.dev"
+      },
+      "sourceIPAddress": "198.51.100.20",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X) Console",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "dda1f41c-67df-4edc-97f7-a85361c8f413",
+      "eventTime": "2026-01-21T16:31:42Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "c144038d-2501-43d0-a713-2ab443ff509d",
+      "eventTime": "2026-01-21T16:38:54Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:compliance-check-893",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/compliance-check-893",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.121",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5f7d3ce0-b31a-42b5-9ef6-7462d1456ae6",
+      "eventTime": "2026-01-21T16:52:35Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-251",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-251",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1ddcde09-f2bb-4338-98d5-050da48f5fbc",
+      "eventTime": "2026-01-21T16:58:27Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+        "roleSessionName": "charlie.dev-session-63"
+      },
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/charlie.dev-session-63"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "0b928235-885d-4f2f-9c9e-146340601ce2",
+      "eventTime": "2026-01-21T17:01:22Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLECHARL003",
+        "arn": "arn:aws:iam::123456789012:user/charlie.dev",
+        "accountId": "123456789012",
+        "userName": "charlie.dev"
+      },
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "Boto3/1.34.51 Python/3.11.8 Linux/6.5",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "userName": "charlie.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "71956c34-bbc6-46f7-9a72-e0d02ba66c89",
+      "eventTime": "2026-01-21T17:06:43Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.30",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "42bd9db0-a365-4e5b-808d-de6c64563e27",
+      "eventTime": "2026-01-21T17:07:52Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.31",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "6802eed7-c75b-41c5-a953-86a1e422139f",
+      "eventTime": "2026-01-21T17:19:10Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEALICE001",
+        "arn": "arn:aws:iam::123456789012:user/alice.admin",
+        "accountId": "123456789012",
+        "userName": "alice.admin"
+      },
+      "sourceIPAddress": "192.0.2.12",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Console",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "af7ff50c-3c73-4595-b949-975a10579691",
+      "eventTime": "2026-01-21T17:19:12Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:audit-scan-543",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/audit-scan-543",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.122",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "28cdfbec-771b-4d47-b92e-30ee995c43ab",
+      "eventTime": "2026-01-21T17:37:16Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-630",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-630",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.103",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "db73497f-202d-43a4-89eb-87b9b6b565aa",
+      "eventTime": "2026-01-21T17:54:21Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEFATIM006",
+        "arn": "arn:aws:iam::123456789012:user/fatima.dev",
+        "accountId": "123456789012",
+        "userName": "fatima.dev"
+      },
+      "sourceIPAddress": "198.51.100.41",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-3",
+      "requestParameters": {
+        "userName": "fatima.dev"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "562bf3f7-09de-471c-ab49-8aba653a4d15",
+      "eventTime": "2026-01-21T17:58:08Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.30",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Windows/11",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "ci-deploy-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "966f088e-ecf9-4da2-9c34-17a0719b8c23",
+      "eventTime": "2026-01-21T18:05:31Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:compliance-check-859",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/compliance-check-859",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.122",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "fc1659d1-7d12-4564-ae5c-4782ae425a5b",
+      "eventTime": "2026-01-21T18:24:16Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Terraform/1.7.5 aws-sdk-go/1.50.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "58d48636-86e1-4e84-b5f0-971278ca1508",
+      "eventTime": "2026-01-21T18:40:43Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.22",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "eu-west-1",
+      "requestParameters": {
+        "roleName": "ci-deploy-role"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "2e5056c1-08f8-499a-bb33-115bf69087cb",
+      "eventTime": "2026-01-21T18:42:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEEVAN0005",
+        "arn": "arn:aws:iam::123456789012:user/evan.dev",
+        "accountId": "123456789012",
+        "userName": "evan.dev"
+      },
+      "sourceIPAddress": "198.51.100.30",
+      "userAgent": "aws-sdk-js/3.515.0 Node/20.11",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1f02ca25-0cf0-4207-8035-bbcdb1c4de43",
+      "eventTime": "2026-01-21T18:54:23Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEAUDIT009:compliance-check-166",
+        "arn": "arn:aws:sts::123456789012:assumed-role/audit-readonly-role/compliance-check-166",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEAUDIT009",
+            "arn": "arn:aws:iam::123456789012:role/audit-readonly-role",
+            "accountId": "123456789012",
+            "userName": "audit-readonly-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.121",
+      "userAgent": "Boto3/1.34.51 (SecurityAudit)",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "42b16bba-51ab-41e5-9275-3c6baf58c614",
+      "eventTime": "2026-01-21T19:41:59Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:gitlab-ci-808",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/gitlab-ci-808",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "1d359ab3-a5aa-4da5-8e4d-e609cea856b5",
+      "eventTime": "2026-01-21T20:29:41Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-863",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-863",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.102",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5d97ceae-5ee2-40ca-99c4-fabea612c7be",
+      "eventTime": "2026-01-21T21:19:15Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Terraform/1.7.5 aws-sdk-go/1.50.0",
+      "awsRegion": "eu-west-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "16e1f37c-27a9-4e00-942e-4ef06e9ab68a",
+      "eventTime": "2026-01-21T21:37:50Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLECIDEPL07:github-actions-998",
+        "arn": "arn:aws:sts::123456789012:assumed-role/ci-deploy-role/github-actions-998",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLECIDEPL07",
+            "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+            "accountId": "123456789012",
+            "userName": "ci-deploy-role"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "sourceIPAddress": "192.0.2.101",
+      "userAgent": "aws-sdk-go/1.50.0 (CI-Runner)",
+      "awsRegion": "eu-west-3",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "abe5ddc6-c248-47c1-bda5-71dc633f6ead",
+      "eventTime": "2026-01-21T22:06:04Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "65a20021-a8b2-4fe0-9a5f-e93f8a337495",
+      "eventTime": "2026-01-21T22:08:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": null,
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": true
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "38350031-9449-4617-a3e9-2a70be10be7b",
+      "eventTime": "2026-01-21T22:09:48Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "name": "org-management-trail"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "0f3177bd-5587-417c-963c-888223b91938",
+      "eventTime": "2026-01-21T22:11:49Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "UpdateTrail",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "name": "org-management-trail",
+        "isMultiRegionTrail": false
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "76f5ecae-e467-4fcb-8cf0-90de8b47fab1",
+      "eventTime": "2026-01-21T22:13:40Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateUser",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "userName": "svc.sync.81"
+      },
+      "responseElements": {
+        "user": {
+          "userName": "svc.sync.81",
+          "arn": "arn:aws:iam::123456789012:user/svc.sync.81"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "5568c160-d3ac-421f-bcf9-65b9ffb36922",
+      "eventTime": "2026-01-21T22:15:36Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "aws-cli/2.15.30 Python/3.11.8 Linux/6.6",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "userName": "svc.sync.81"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "svc.sync.81",
+          "accessKeyId": "AKIAEXAMPLE21397602",
+          "status": "Active"
+        }
+      },
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "28c6f832-6d02-4076-bbfc-e81f400729a3",
+      "eventTime": "2026-01-21T22:17:27Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateLoginProfile",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "userName": "svc.sync.81",
+        "passwordResetRequired": false
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "0d6d9d83-a056-46ed-a0f2-b761e84b1188",
+      "eventTime": "2026-01-21T22:19:29Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "userName": "svc.sync.81",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    },
+    {
+      "eventVersion": "1.08",
+      "eventID": "99ebe60b-da91-482b-86da-df18106123d6",
+      "eventTime": "2026-01-21T22:21:18Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "PutEventSelectors",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEBOB00002",
+        "arn": "arn:aws:iam::123456789012:user/bob.admin",
+        "accountId": "123456789012",
+        "userName": "bob.admin"
+      },
+      "sourceIPAddress": "192.0.2.21",
+      "userAgent": "Boto3/1.28.44 Python/3.10.12 Linux/5.15.0",
+      "awsRegion": "us-east-1",
+      "requestParameters": {
+        "trailName": "org-management-trail"
+      },
+      "responseElements": null,
+      "errorCode": null,
+      "readOnly": false
+    }
+  ]
+}

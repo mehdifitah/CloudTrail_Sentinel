@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% --- Mise en page compacte (corps principal : 8 à 12 pages hors annexes) ---
+\usepackage[top=2.1cm,bottom=2.1cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.14}
+
+% --- Graphiques, tableaux et couleurs ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% --- Palette de couleurs (thème cybersécurité) ---
+\definecolor{navy}{HTML}{0B1120}
+\definecolor{deepblue}{HTML}{1E3A8A}
+\definecolor{accentblue}{HTML}{0284C7}
+\definecolor{softbg}{HTML}{F1F5F9}
+\definecolor{codegray}{HTML}{475569}
+
+\titleformat{\section}{\large\bfseries\color{deepblue}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% --- Liens cliquables ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=deepblue,
+    urlcolor=accentblue,
+    citecolor=deepblue,
+    pdftitle={CloudTrail Sentinel - Rapport Experimental (EMSI Projet 13)},
+    pdfauthor={Fitah Mehdi, Gammal Oussama}
+]{hyperref}
+
+% --- En-têtes et pieds de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{codegray}{EMSI -- IA pour la Cybersécurité (Projet 13)}}
+\fancyhead[R]{\footnotesize\textcolor{codegray}{CloudTrail Sentinel}}
+\fancyfoot[L]{\footnotesize\textcolor{codegray}{Fitah Mehdi \& Gammal Oussama}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newtcolorbox{infobox}[1]{
+    colback=softbg,
+    colframe=accentblue,
+    fonttitle=\bfseries\small,
+    title=#1,
+    boxrule=0.7pt,
+    arc=3pt,
+    top=4pt,bottom=4pt,left=6pt,right=6pt
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE (NON NUMÉROTÉE)
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.6cm}
+    {\Large \textbf{\textcolor{deepblue}{ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR (EMSI)}}}\\[0.2cm]
+    {\normalsize Filière Ingénierie Informatique et Réseaux (5\textsuperscript{ème} Année)}\\[0.15cm]
+    {\normalsize Module : \textbf{Intelligence Artificielle pour la Cybersécurité}}\\[1.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\huge \textbf{\textcolor{navy}{CloudTrail Sentinel}}}\\[0.3cm]
+    {\Large \textbf{\textcolor{accentblue}{Détection de Risques et d'Anomalies AWS IAM par IA}}}\\[0.25cm]
+    {\large Rapport Expérimental -- Projet 13 (Contrôle Continu)}\\[0.5cm]
+    \rule{\linewidth}{1.2pt}\\[1.4cm]
+
+    \begin{tcolorbox}[colback=softbg, colframe=deepblue, width=0.92\linewidth, arc=4pt]
+        \centering
+        \textbf{Réalisé par le binôme :}\\[0.3cm]
+        {\large \textbf{Fitah Mehdi}} \quad \& \quad {\large \textbf{Gammal Oussama}}\\[0.45cm]
+        \textbf{Approches comparées :} Règles heuristiques (Baseline) · Isolation Forest · Random Forest\\
+        \textbf{Dépôt Git :} \url{https://github.com/mehdifitah/CloudTrail_Sentinel}
+    \end{tcolorbox}
+
+    \vspace{1.2cm}
+    \begin{tcolorbox}[colback=white, colframe=accentblue, width=0.92\linewidth, arc=3pt, title=\textbf{Résumé}]
+        \small
+        \textbf{CloudTrail Sentinel} est une application locale de cybersécurité dédiée à la détection d'anomalies AWS IAM dans des journaux CloudTrail synthétiques. À partir d'un corpus reproductible de \textbf{8\,061 événements} (14 jours, 10 identités, actions bénignes réalistes et 33 instances réparties sur 3 scénarios d'attaque), nous appliquons une validation stricte \textbf{Pydantic}, une séparation chronologique anti-fuite (Train J1--8 / Validation J9--11 / Test J12--14) et une agrégation en fenêtres de 15 minutes (\textbf{19 variables comportementales}). Sur le jeu de test intact, \textbf{Random Forest} ($\text{F1}=1{,}0000$, $\text{FPR}=0{,}0000$, délai moyen $8{,}54$ min), les \textbf{Règles heuristiques} ($\text{F1}=0{,}9375$, $\text{FPR}=0{,}0021$, $8{,}54$ min) et \textbf{Isolation Forest} ($\text{F1}=0{,}8889$, $\text{FPR}=0{,}0000$, $13{,}54$ min) détectent tous $9/9$ incidents. L'application complète intègre une API \textbf{FastAPI} avec journal d'audit (\texttt{logs/audit\_log.jsonl}), un tableau de bord \textbf{Streamlit/Plotly} et \textbf{18 tests automatisés} sous \texttt{pytest}.
+    \end{tcolorbox}
+
+    \vfill
+    {\normalsize Année Universitaire : \textbf{2025 -- 2026} \quad | \quad Soutenance : \textbf{Décembre 2026}}
+\end{titlepage}
+
+\setcounter{page}{1}
+
+% ============================================================================
+% 1. INTRODUCTION ET PROBLÉMATIQUE
+% ============================================================================
+\section{Introduction et problématique}
+
+Dans les infrastructures cloud telles qu'Amazon Web Services (AWS), la gestion des identités et des accès (\textbf{IAM -- Identity and Access Management}) constitue le principal périmètre de sécurité. Le service \textbf{AWS CloudTrail} journalise chaque appel API et connexion console au format JSON (\texttt{eventTime}, \texttt{eventName}, \texttt{userIdentity}, \texttt{sourceIPAddress}, \texttt{awsRegion}, \texttt{errorCode}, etc.).
+
+Toutefois, la détection d'activités IAM malveillantes soulève quatre difficultés majeures :
+\begin{enumerate}
+    \item \textbf{Ambiguïté opérationnelle :} des actions légitimes (modification de politique IAM par un administrateur, rotation de clés d'accès, connexion distante depuis une nouvelle IP) utilisent les mêmes API que des attaques.
+    \item \textbf{Fort déséquilibre de classes :} plus de $95\%$ des journaux sont bénins, rendant le contrôle du taux de faux positifs (\textit{FPR}) critique pour éviter la fatigue d'alerte en SOC.
+    \item \textbf{Risque de fuite de données (\textit{data leakage}) :} un découpage aléatoire mélange les événements d'un même incident entre entraînement et test, faussant l'évaluation.
+    \item \textbf{Exigence d'explicabilité et de traçabilité :} chaque alerte doit fournir une chronologie, des indices compréhensibles, les événements bruts associés et une trace d'audit persistante.
+\end{enumerate}
+
+L'objectif de ce Projet 13 (\textbf{CloudTrail Sentinel}) est de concevoir une application locale reproductible (sans compte AWS payant ni cible tierce) permettant de valider des journaux CloudTrail JSON, comparer une baseline heuristique à deux modèles ML (\textbf{Isolation Forest} et \textbf{Random Forest}), et restituer des alertes investigables via \textbf{FastAPI} et \textbf{Streamlit}.
+
+% ============================================================================
+% 2. ARCHITECTURE ET CHOIX TECHNOLOGIQUES
+% ============================================================================
+\section{Architecture globale et choix technologiques}
+
+L'application repose sur un pipeline modulaire en cinq étages articulé autour d'un moteur de détection partagé (\texttt{src/detector.py}), garantissant que l'inférence en ligne utilise exactement la même logique de validation, de normalisation et d'extraction de variables que l'entraînement hors ligne (Figure~\ref{fig:arch}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig1_architecture.png}
+    \caption{Architecture globale du système CloudTrail Sentinel.}
+    \label{fig:arch}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Stack technologique et rôle de chaque composant.}
+    \label{tab:stack}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Couche} & \textbf{Technologies} & \textbf{Fichiers clés} \\
+        \midrule
+        Données \& Validation & Python 3.11+, \texttt{pandas}, \texttt{Pydantic v2} & \texttt{generate\_data.py}, \texttt{schema.py}, \texttt{validate\_data.py}, \texttt{prepare\_data.py} \\
+        Features \& IA & \texttt{numpy}, \texttt{scikit-learn}, \texttt{joblib} & \texttt{features.py}, \texttt{rules.py}, \texttt{train\_models.py}, \texttt{evaluate.py} \\
+        Backend \& Audit & \texttt{FastAPI}, \texttt{Uvicorn} & \texttt{src/detector.py}, \texttt{api/main.py}, \texttt{logs/audit\_log.jsonl} \\
+        Interface SOC & \texttt{Streamlit}, \texttt{Plotly} & \texttt{dashboard/app.py}, \texttt{.streamlit/config.toml} \\
+        Tests \& Reproductibilité & \texttt{pytest}, \texttt{httpx} & \texttt{tests/test\_*.py}, \texttt{run\_pipeline.py}, \texttt{requirements.txt} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% 3. DONNÉES, SCHÉMA, LICENCE ET PRÉPARATION ANTI-FUITE
+% ============================================================================
+\section{Données synthétiques, schéma et préparation anti-fuite}
+
+\subsection{Source du schéma, licence et conditions d'utilisation}
+Conformément aux règles du module, aucune donnée confidentielle ni aucun compte AWS réel n'est utilisé. Le corpus est généré localement de façon déterministe (\texttt{SEED = 42}) par \texttt{src/generate\_data.py}, en suivant le schéma officiel \textbf{AWS CloudTrail Record Contents} et les plages IPv4 de documentation \textbf{RFC 5737} (\texttt{192.0.2.0/24}, \texttt{198.51.100.0/24}, \texttt{203.0.113.0/24}). Les données synthétiques et scripts sont mis à disposition pour un usage académique et éducatif sous licence \textbf{MIT}, sans aucune donnée personnelle (PII).
+
+\subsection{Composition du corpus et des trois scénarios suspects}
+Le jeu de données couvre \textbf{14 jours simulés} (1\textsuperscript{er}--14 janvier 2026) et \textbf{10 identités} : 2 administrateurs (\texttt{alice.admin}, \texttt{bob.admin}), 4 développeurs (\texttt{charlie.dev}, \texttt{diana.dev}, \texttt{evan.dev}, \texttt{fatima.dev}), 3 rôles assumés (\texttt{ci-deploy-role}, \texttt{backup-service-role}, \texttt{audit-readonly-role}) et 1 compte \texttt{root} très peu actif (6 événements).
+
+Pour éviter une séparation triviale, les activités bénignes (\textbf{7\,671 événements}, $95{,}16\%$) incluent des actions sensibles légitimes : mises à jour IAM autorisées, rotations de clés d'accès, connexions en déplacement depuis \texttt{203.0.113.x}, pics d'administration, création de nouveaux employés, erreurs \texttt{AccessDenied} ponctuelles et opérations \texttt{UpdateTrail} planifiées. Trois scénarios malveillants (\textbf{390 événements}, $4{,}84\%$, 11 instances indépendantes chacun) y sont mêlés :
+\begin{itemize}
+    \item \textbf{Élévation de privilèges (\texttt{privilege\_escalation}) -- 120 év., 11 instances :} reconnaissance IAM suivie de \texttt{AttachUserPolicy}, \texttt{PutUserPolicy}, \texttt{CreatePolicyVersion} ou \texttt{UpdateAssumeRolePolicy}.
+    \item \textbf{Identifiants compromis (\texttt{compromised\_credentials}) -- 172 év., 11 instances :} IP/région/horaire/client inhabituels, rafale d'échecs (\texttt{Failed authentication}, \texttt{AccessDenied}) et énumération large.
+    \item \textbf{Persistance \& évasion (\texttt{persistence\_defense\_evasion}) -- 98 év., 11 instances :} création d'un compte/clé porte dérobée (\texttt{CreateUser}, \texttt{CreateAccessKey} inter-utilisateur) et altération CloudTrail (\texttt{StopLogging}, \texttt{UpdateTrail}, \texttt{DeleteTrail}, \texttt{PutEventSelectors}).
+\end{itemize}
+
+\subsection{Validation Pydantic, séparation des labels et partition chronologique}
+Les étiquettes (\texttt{eventID}, \texttt{is\_malicious}, \texttt{scenario\_id}, \texttt{instance\_id}) sont stockées exclusivement dans \texttt{data/labels.csv}. La validation \textbf{Pydantic v2} (\texttt{src/validate\_data.py}, autorisant les champs CloudTrail additionnels via \texttt{extra="allow"}) vérifie les \textbf{8\,061/8\,061} enregistrements : \textbf{0 invalide, 0 doublon d'\texttt{eventID}, 0 label dans le JSON brut}.
+
+Le découpage est strictement \textbf{chronologique} (Tableau~\ref{tab:splits} et Figure~\ref{fig:data}) avec vérification automatique qu'aucun événement ni aucune instance de scénario ne traverse deux splits. En outre, \textbf{4 fichiers de démonstration indépendants} (20--24 janvier 2026, graine \texttt{2026}) sont générés dans \texttt{data/samples/} : \texttt{normal\_activity.json} (365 év.), \texttt{privilege\_escalation\_demo.json} (67 év.), \texttt{suspicious\_activity.json} (144 év.) et \texttt{mixed\_activity.json} (660 év.).
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Découpage chronologique anti-fuite du jeu de données principal.}
+    \label{tab:splits}
+    \begin{tabular}{@{}llrrrrr@{}}
+        \toprule
+        \textbf{Split} & \textbf{Jours} & \textbf{Événements} & \textbf{Normaux} & \textbf{Suspects} & \textbf{Fenêtres 15 min} & \textbf{Instances} \\
+        \midrule
+        Entraînement (\texttt{train.csv}) & J1 -- J8 & 4\,682 & 4\,505 & 177 & 2\,248 (28 mal.) & 15 (5 / scén.) \\
+        Validation (\texttt{validation.csv}) & J9 -- J11 & 1\,215 & 1\,113 & 102 & 620 (17 mal.) & 9 (3 / scén.) \\
+        Test (\texttt{test.csv}) & J12 -- J14 & 2\,164 & 2\,053 & 111 & 985 (15 mal.) & 9 (3 / scén.) \\
+        \midrule
+        \textbf{Total} & \textbf{14 jours} & \textbf{8\,061} & \textbf{7\,671} & \textbf{390} & \textbf{3\,853 (60 mal.)} & \textbf{33} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig2_dataset_distribution.png}
+    \caption{Répartition quotidienne des événements par split chronologique (gauche) et événements malveillants par scénario (droite).}
+    \label{fig:data}
+\end{figure}
+
+% ============================================================================
+% 4. FEATURE ENGINEERING ET MÉTHODES DE DÉTECTION
+% ============================================================================
+\section{Ingénierie des variables et approches de détection}
+
+\subsection{Normalisation des identités, baseline bénigne et 19 variables}
+Les sessions éphémères \texttt{AssumedRole} (ex. \texttt{ci-deploy-role/github-actions-412}) sont normalisées vers leur rôle logique (\texttt{ci-deploy-role}) avant agrégation en \textbf{fenêtres fixes de 15 minutes UTC}. Une fenêtre est étiquetée malveillante si elle contient au moins un événement malveillant.
+
+Un profil normal par identité (\texttt{models/baseline.joblib}) est appris \textbf{strictement sur les événements bénins du jeu d'entraînement (J1--8)} : IPs récurrentes, régions, agents utilisateurs, API habituelles, plage horaire et statistiques de volume par fenêtre (avec un profil de secours \texttt{global\_fallback} pour gérer toute identité inédite sans erreur). Les \textbf{19 variables numériques} (\texttt{FEATURE\_COLUMNS}, excluant tout label ou identifiant) couvrent : volume/diversité (\texttt{total\_events}, \texttt{unique\_operations}, \texttt{event\_volume\_zscore}), échecs (\texttt{access\_failures}, \texttt{access\_failure\_ratio}), opérations IAM/CloudTrail (\texttt{iam\_write\_ops}, \texttt{privilege\_escalation\_ops}, \texttt{admin\_policy\_ops}, \texttt{monitoring\_evasion\_ops}, \texttt{account\_credential\_ops}, \texttt{cross\_user\_cred\_ops}) et écarts à la baseline (\texttt{unique\_ips}, \texttt{unique\_regions}, \texttt{has\_unfamiliar\_ip}, \texttt{has\_unfamiliar\_region}, \texttt{off\_hours\_events}, \texttt{unusual\_api\_ops}, \texttt{unfamiliar\_user\_agent\_events}, \texttt{is\_unseen\_identity}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/fig6_feature_importance.png}
+    \caption{Top 12 des variables comportementales les plus discriminantes selon Random Forest (indice de Gini).}
+    \label{fig:imp}
+\end{figure}
+
+\subsection{Les trois méthodes comparées}
+\begin{enumerate}
+    \item \textbf{Règles heuristiques (Baseline -- \texttt{src/rules.py}) :} 11 signaux pondérés (ex. altération CloudTrail $+45$, politique admin $+35$, privilèges inhabituels $+28$, échecs excessifs $+28$, région inconnue $+18$, API inhabituelles $+16$, IP inconnue $+15$, hors horaires $+15$), score borné sur $[0,100]$ (\textit{Low} $<35$, \textit{Medium} $[35,65[$, \textit{High} $\ge 65$). Les actions administratives isolées restent bénignes. Seuil optimisé sur Validation : \textbf{45{,}0}.
+    \item \textbf{Isolation Forest (Non supervisé -- \texttt{src/train\_models.py}) :} \texttt{n\_estimators=200}, \texttt{contamination=0.02}, \texttt{random\_state=42}, entraîné \textbf{uniquement sur les 2\,220 fenêtres bénignes du Train} après \texttt{StandardScaler}. Le score brut $s(x) = -\text{decision\_function}(x)$ est converti sur $[0,100]$ via les percentiles $P_5$ et $P_{99}$ du Train bénin : $\text{RiskScore}(x) = \operatorname{clip}\!\left(\frac{s(x)-P_5}{P_{99}-P_5}\times 60,\;0,\;100\right)$. Seuil optimisé sur Validation : \textbf{71{,}0}.
+    \item \textbf{Random Forest (Supervisé -- \texttt{src/train\_models.py}) :} \texttt{n\_estimators=200}, \texttt{max\_depth=8}, \texttt{min\_samples\_leaf=2}, \texttt{class\_weight="balanced"}, \texttt{random\_state=42}, entraîné sur les 2\,248 fenêtres étiquetées du Train. Score de risque = probabilité malveillante $\times 100$. Seuil optimisé sur Validation : \textbf{56{,}0}.
+\end{enumerate}
+
+Pour garantir une explicabilité honnête, les règles affichent les règles déclenchées tandis que les modèles ML rapportent les \textbf{signaux comportementaux concrets observés} dans la fenêtre sans inventer de raisonnement interne.
+
+% ============================================================================
+% 5. ÉVALUATION EXPÉRIMENTALE ET ANALYSE DES ERREURS
+% ============================================================================
+\section{Évaluation expérimentale sur le jeu de test intact}
+
+Les trois approches sont évaluées sur les mêmes \textbf{985 fenêtres de test (Jours 12--14 : 970 normales, 15 malveillantes, 9 incidents indépendants -- 3 par scénario)}. Le délai de détection mesure le temps entre le premier événement malveillant d'un incident et la \textbf{fin de la première fenêtre de 15 minutes alertée} (les incidents manqués étant rapportés séparément).
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Résultats comparatifs réels sur le jeu de test intact (\texttt{reports/metrics.json}).}
+    \label{tab:eval}
+    \begin{tabular}{@{}lrrrrrrrr@{}}
+        \toprule
+        \textbf{Méthode} & \textbf{Seuil} & \textbf{Acc.} & \textbf{Préc.} & \textbf{Rappel} & \textbf{F1} & \textbf{FPR} & \textbf{Scénarios} & \textbf{Délai moy.} \\
+        \midrule
+        Règles heuristiques & 45{,}0 & 0{,}9980 & 0{,}8824 & 1{,}0000 & 0{,}9375 & 0{,}0021 & 9/9 (3/3 chacun) & 8{,}54 min \\
+        Isolation Forest & 71{,}0 & 0{,}9970 & 1{,}0000 & 0{,}8000 & 0{,}8889 & 0{,}0000 & 9/9 (3/3 chacun) & 13{,}54 min \\
+        Random Forest & 56{,}0 & 1{,}0000 & 1{,}0000 & 1{,}0000 & 1{,}0000 & 0{,}0000 & 9/9 (3/3 chacun) & 8{,}54 min \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/fig3_model_comparison.png}
+    \caption{Comparaison Accuracy, Precision, Recall et F1-Score sur le jeu de test (Jours 12--14).}
+    \label{fig:comp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig4_confusion_matrices.png}
+    \caption{Matrices de confusion au niveau des fenêtres de 15 minutes (970 bénignes, 15 malveillantes).}
+    \label{fig:cm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig5_detection_delay_and_fpr.png}
+    \caption{Délai de détection par incident (gauche) et taux de faux positifs par identité sur fenêtres bénignes (droite).}
+    \label{fig:delay}
+\end{figure}
+
+\subsection{Analyse comparative et analyse des erreurs}
+\begin{itemize}
+    \item \textbf{Règles heuristiques ($\text{F1}=0{,}9375$) :} rappellent $100\%$ des fenêtres et $9/9$ incidents (délai $8{,}54$ min), mais génèrent \textbf{2 faux positifs} sur \texttt{alice.admin} ($\text{FPR}=1{,}89\%$) lors d'opérations légitimes de maintenance (\texttt{UpdateTrail} ou connexion distante). C'est la limite classique des seuils statiques.
+    \item \textbf{Isolation Forest ($\text{F1}=0{,}8889$) :} détecte \textbf{$9/9$ incidents avec $0$ faux positif} sans jamais avoir vu d'exemple malveillant à l'entraînement. Ses 3 faux négatifs concernent des fenêtres secondaires moins intenses d'incidents multi-fenêtres, ce qui allonge le délai moyen de détection à $13{,}54$ min (contre $8{,}54$ min). Il reste indispensable pour détecter des menaces nouvelles (\textit{zero-day}).
+    \item \textbf{Random Forest ($\text{F1}=1{,}0000$) :} distingue finement les maintenances administratives légitimes des attaques grâce aux interactions non linéaires entre variables ($0$ FP, $0$ FN). En revanche, sa dépendance aux labels le rend vulnérable face à une attaque totalement absente du jeu d'entraînement.
+\end{itemize}
+
+% ============================================================================
+% 6. PRODUIT, TRAÇABILITÉ ET DÉMONSTRATION
+% ============================================================================
+\section{Produit exécutable, traçabilité et démonstration}
+
+Le backend \textbf{FastAPI} (\texttt{api/main.py}) expose \texttt{GET /health}, \texttt{GET /models}, \texttt{GET /metrics}, \texttt{POST /analyze}, \texttt{GET /audit-logs} et la documentation Swagger \texttt{/docs}. Chaque analyse (acceptée ou rejetée en HTTP 400/422/503) est \textbf{tracée de manière persistante} dans \texttt{logs/audit\_log.jsonl} (horodatage UTC, fichier, méthode, seuil, nombre d'événements, alertes, identités ciblées et score maximal).
+
+L'interface \textbf{Streamlit/Plotly} (\texttt{dashboard/app.py}) propose 5 pages : \textit{Overview}, \textit{Analyze Logs} (incluant les 4 échantillons de démo et le journal d'audit), \textit{Security Alerts} (investigation, chronologie API, JSON brut, export CSV), \textit{Model Comparison} et \textit{About}. Les Figures~\ref{fig:demo_overview} et~\ref{fig:demo_timeline} montrent l'analyse en direct de \texttt{mixed\_activity.json} (les autres écrans figurent en Annexe~B).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/03_overview_dashboard.png}
+        \caption{Page \textit{Overview} : KPIs et chronologie 15 min.}
+        \label{fig:demo_overview}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/06_alert_event_timeline.png}
+        \caption{Page \textit{Security Alerts} : chronologie d'investigation.}
+        \label{fig:demo_timeline}
+    \end{subfigure}
+    \caption{Aperçu de l'interface SOC Streamlit lors de l'analyse en direct d'un fichier indépendant (\texttt{mixed\_activity.json}, Random Forest).}
+\end{figure}
+
+\subsection{Tests automatisés (\texttt{pytest})}
+La suite \texttt{tests/} exécute \textbf{18 tests automatisés} (\texttt{python -m pytest -v}) couvrant : validation Pydantic et rejet d'erreurs, unicité des \texttt{eventID}, reproductibilité déterministe, intégrité et isolation des splits, normalisation \texttt{AssumedRole}, gestion d'identités inédites, chargement des modèles, endpoints FastAPI, gestion des fichiers invalides (400/422/503) et traçabilité dans \texttt{/audit-logs}.
+
+% ============================================================================
+% 7. LIMITES, PERSPECTIVES ET RÉPARTITION DES CONTRIBUTIONS
+% ============================================================================
+\section{Limites connues, perspectives et répartition du travail}
+
+\subsection{Limites et perspectives}
+\begin{infobox}{Limite fondamentale à rappeler}
+\textbf{Les données simulées ne suffisent pas pour prouver une généralisation à un environnement AWS de production.} Les comptes réels présentent une diversité de services, des fédérations SSO et un bruit opérationnel beaucoup plus complexes que notre simulation locale.
+\end{infobox}
+\begin{itemize}
+    \item \textbf{Latence des fenêtres fixes :} le fenêtrage fixe de 15 minutes impose un délai structurel pouvant atteindre 15 min ; des \textbf{fenêtres glissantes} (pas de 1--5 min) réduiraient ce délai.
+    \item \textbf{Taille du test :} 9 incidents sur 3 jours impliquent une forte sensibilité des pourcentages à chaque incident.
+    \item \textbf{Perspectives :} score hybride combinant Isolation Forest (menaces inconnues) et Random Forest (précision), explications locales \textbf{SHAP}, et validation sur des logs CloudTrail publics (\textit{flaws.cloud} / Stratus Red Team).
+\end{itemize}
+
+\subsection{Répartition des contributions du binôme (S1 -- S9)}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Répartition des tâches entre Fitah Mehdi et Gammal Oussama sur les 9 semaines.}
+    \label{tab:contrib}
+    \begin{tabular}{@{}llll@{}}
+        \toprule
+        \textbf{Semaines} & \textbf{Lot de travail} & \textbf{Fitah Mehdi} & \textbf{Gammal Oussama} \\
+        \midrule
+        S1 -- S2 & Cadrage, schéma & 3 scénarios IAM, \texttt{generate\_data.py} & Schéma Pydantic (\texttt{schema.py}, \texttt{validate\_data.py}) \\
+        S3 -- S4 & Baseline \& Features & Règles heuristiques (\texttt{rules.py}) & Splits anti-fuite (\texttt{prepare\_data.py}), \texttt{features.py} \\
+        S5 & Modèles ML & Random Forest & Isolation Forest, calibration seuils (\texttt{train\_models.py}) \\
+        S6 -- S7 & API \& Dashboard & Backend FastAPI + Audit (\texttt{api/main.py}, \texttt{detector.py}) & Tableau de bord Streamlit + Plotly (\texttt{dashboard/app.py}) \\
+        S8 -- S9 & Tests, Éval \& Soutenance & Évaluation (\texttt{evaluate.py}), tests API & Tests données/détection (\texttt{pytest}), rapport \& slides \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================================
+% 8. CONCLUSION ET RÉFÉRENCES
+% ============================================================================
+\section{Conclusion}
+
+\textbf{CloudTrail Sentinel} démontre de bout en bout comment combiner validation stricte, ingénierie comportementale anti-fuite et apprentissage automatique pour détecter des menaces IAM sur AWS CloudTrail. L'évaluation sur un jeu de test chronologique intact met en évidence la complémentarité des trois approches : explicabilité immédiate des \textbf{règles heuristiques}, capacité de détection sans labels d'\textbf{Isolation Forest}, et précision supérieure de \textbf{Random Forest} sur les comportements connus. L'ensemble du code, des modèles, du journal d'audit, des 18 tests et des 4 fichiers de démonstration est versionné sous Git et immédiatement exécutable par le jury.
+
+\begin{thebibliography}{9}
+    \small
+    \bibitem{aws} AWS, \textit{CloudTrail Record Contents}, \url{https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html}.
+    \bibitem{rfc} J. Arkko et al., \textit{RFC 5737 -- IPv4 Address Blocks Reserved for Documentation}, IETF, 2010.
+    \bibitem{iforest} F. T. Liu, K. M. Ting, Z.-H. Zhou, \textit{Isolation Forest}, IEEE ICDM, 2008.
+    \bibitem{rf} L. Breiman, \textit{Random Forests}, Machine Learning, 45(1), 2001.
+    \bibitem{sklearn} F. Pedregosa et al., \textit{Scikit-learn: Machine Learning in Python}, JMLR, 2011.
+\end{thebibliography}
+
+% ============================================================================
+% ANNEXES (HORS LIMITE DES 8-12 PAGES)
+% ============================================================================
+\newpage
+\appendix
+
+\section{Annexe A : Procédure complète et cartographie des fichiers}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig0_procedure_complete.png}
+    \caption{Flux complet Entrée $\rightarrow$ Code Python $\rightarrow$ Fichiers générés (Étapes 1 à 8).}
+\end{figure}
+
+\newpage
+\section{Annexe B : Captures d'écran complémentaires de l'application}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/01_fastapi_swagger.png}
+        \caption{Swagger UI (\texttt{/docs}) FastAPI.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/02_analyze_logs.png}
+        \caption{Page \textit{Analyze Logs} (validation \& table).}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/04_overview_risk_charts.png}
+        \caption{Distribution des scores \& pic par identité.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/05_security_alerts.png}
+        \caption{Page \textit{Security Alerts} (export CSV \& fiche).}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/07_model_comparison.png}
+        \caption{Page \textit{Model Comparison} (métriques test).}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/08_model_confusion_matrices.png}
+        \caption{Matrices de confusion, rappel \& FPR.}
+    \end{subfigure}
+
+    \vspace{0.35cm}
+    \begin{subfigure}[b]{0.55\textwidth}
+        \includegraphics[width=\textwidth]{screenshots/09_about_page.png}
+        \caption{Page \textit{About} (documentation intégrée).}
+    \end{subfigure}
+    \caption{Captures d'écran complètes des interfaces FastAPI et Streamlit en fonctionnement local.}
+\end{figure}
+
+\end{document}

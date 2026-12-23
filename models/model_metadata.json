@@ -1,0 +1,43 @@
+{
+  "random_seed": 42,
+  "feature_columns": [
+    "total_events",
+    "unique_operations",
+    "access_failures",
+    "access_failure_ratio",
+    "iam_write_ops",
+    "privilege_escalation_ops",
+    "admin_policy_ops",
+    "monitoring_evasion_ops",
+    "account_credential_ops",
+    "cross_user_cred_ops",
+    "unique_ips",
+    "unique_regions",
+    "has_unfamiliar_ip",
+    "has_unfamiliar_region",
+    "off_hours_events",
+    "unusual_api_ops",
+    "unfamiliar_user_agent_events",
+    "event_volume_zscore",
+    "is_unseen_identity"
+  ],
+  "train_windows_total": 2248,
+  "train_windows_benign": 2220,
+  "train_windows_malicious": 28,
+  "validation_windows_total": 620,
+  "validation_windows_malicious": 17,
+  "thresholds": {
+    "heuristic_rules": 45.0,
+    "isolation_forest": 71.0,
+    "random_forest": 56.0
+  },
+  "validation_f1": {
+    "heuristic_rules": 1.0,
+    "isolation_forest": 0.8387,
+    "random_forest": 1.0
+  },
+  "isolation_forest_scaling": {
+    "low_ref_p05": -0.302707,
+    "high_ref_p99": 0.012536
+  }
+}

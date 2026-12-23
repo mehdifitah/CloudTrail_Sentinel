@@ -1,0 +1,1 @@
+"""CloudTrail Sentinel FastAPI package."""
