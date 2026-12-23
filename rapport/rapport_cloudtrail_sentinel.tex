@@ -13,6 +13,7 @@
 
 % --- Graphiques, tableaux et couleurs ---
 \usepackage{graphicx}
+\graphicspath{{./}{figures/}{screenshots/}}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{array}
@@ -409,49 +410,49 @@ Les résultats expérimentaux confirment la complémentarité des trois approche
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig1_architecture.png}
+    \includegraphics[width=0.96\textwidth]{fig1_architecture.png}
     \caption{Architecture globale du pipeline CloudTrail Sentinel.}
     \label{fig:arch}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig2_dataset_distribution.png}
+    \includegraphics[width=0.96\textwidth]{fig2_dataset_distribution.png}
     \caption{Volume quotidien des événements CloudTrail par split chronologique (gauche) et répartition des événements malveillants par scénario (droite).}
     \label{fig:data}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{figures/fig6_feature_importance.png}
+    \includegraphics[width=0.88\textwidth]{fig6_feature_importance.png}
     \caption{Importance relative (indice de Gini) des 12 variables comportementales les plus discriminantes pour Random Forest.}
     \label{fig:imp}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\textwidth]{figures/fig3_model_comparison.png}
+    \includegraphics[width=0.90\textwidth]{fig3_model_comparison.png}
     \caption{Comparaison Accuracy, Precision, Recall et F1-Score sur le jeu de test intact (Jours 12--14).}
     \label{fig:comp}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig4_confusion_matrices.png}
+    \includegraphics[width=0.96\textwidth]{fig4_confusion_matrices.png}
     \caption{Matrices de confusion au niveau des fenêtres de 15 minutes (970 bénignes, 15 malveillantes).}
     \label{fig:cm}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig5_detection_delay_and_fpr.png}
+    \includegraphics[width=0.96\textwidth]{fig5_detection_delay_and_fpr.png}
     \caption{Distribution du délai de détection par incident (gauche) et taux de faux positifs par identité sur fenêtres bénignes (droite).}
     \label{fig:delay}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig0_procedure_complete.png}
+    \includegraphics[width=0.96\textwidth]{fig0_procedure_complete.png}
     \caption{Procédure complète du projet : flux Entrée $\rightarrow$ Code Python $\rightarrow$ Fichiers générés (Étapes 1 à 8).}
     \label{fig:proc}
 \end{figure}
@@ -462,39 +463,39 @@ Les résultats expérimentaux confirment la complémentarité des trois approche
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/01_fastapi_swagger.png}
+        \includegraphics[width=\textwidth]{01_fastapi_swagger.png}
         \caption{Interface Swagger UI (\texttt{/docs}) du backend FastAPI.}
         \label{fig:shot_swagger}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/02_analyze_logs.png}
+        \includegraphics[width=\textwidth]{02_analyze_logs.png}
         \caption{Page \textit{Analyze Logs} : analyse de \texttt{mixed\_activity.json}.}
         \label{fig:shot_analyze}
     \end{subfigure}
 
     \vspace{0.35cm}
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/03_overview_dashboard.png}
+        \includegraphics[width=\textwidth]{03_overview_dashboard.png}
         \caption{Page \textit{Overview} (haut) : KPIs et chronologie 15 min.}
         \label{fig:shot_overview}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/04_overview_risk_charts.png}
+        \includegraphics[width=\textwidth]{04_overview_risk_charts.png}
         \caption{Page \textit{Overview} (bas) : distribution des risques et pic par identité.}
         \label{fig:shot_risk}
     \end{subfigure}
 
     \vspace{0.35cm}
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/05_security_alerts.png}
+        \includegraphics[width=\textwidth]{05_security_alerts.png}
         \caption{Page \textit{Security Alerts} : table, export CSV et fiche d'alerte.}
         \label{fig:shot_alerts}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/06_alert_event_timeline.png}
+        \includegraphics[width=\textwidth]{06_alert_event_timeline.png}
         \caption{Investigation d'alerte : chronologie des appels API et logs associés.}
         \label{fig:shot_timeline}
     \end{subfigure}
@@ -504,20 +505,20 @@ Les résultats expérimentaux confirment la complémentarité des trois approche
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/07_model_comparison.png}
+        \includegraphics[width=\textwidth]{07_model_comparison.png}
         \caption{Page \textit{Model Comparison} (haut) : scores F1 et graphique comparatif.}
         \label{fig:shot_comp}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/08_model_confusion_matrices.png}
+        \includegraphics[width=\textwidth]{08_model_confusion_matrices.png}
         \caption{Page \textit{Model Comparison} (bas) : matrices, rappel scénario et FPR.}
         \label{fig:shot_cm}
     \end{subfigure}
 
     \vspace{0.35cm}
     \begin{subfigure}[b]{0.60\textwidth}
-        \includegraphics[width=\textwidth]{screenshots/09_about_page.png}
+        \includegraphics[width=\textwidth]{09_about_page.png}
         \caption{Page \textit{About} : présentation pédagogique et limites du projet.}
         \label{fig:shot_about}
     \end{subfigure}
