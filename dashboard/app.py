@@ -48,8 +48,8 @@ SLUG_TO_PAGE = {v: k for k, v in PAGE_SLUGS.items()}
 
 SEVERITY_COLORS = {
     "High": "#ef4444",
-    "Medium": "#f59e0b",
-    "Low": "#10b981",
+    "Medium": "#ec7211",
+    "Low": "#037f0c",
 }
 
 METHOD_LABELS_FALLBACK = {
@@ -62,12 +62,12 @@ METHOD_META = {
     "random_forest": {
         "tag": "Supervised ML",
         "desc": "Trained on labeled benign & malicious windows. High precision on known IAM attack patterns.",
-        "accent": "#10b981",
+        "accent": "#037f0c",
     },
     "isolation_forest": {
         "tag": "Unsupervised ML",
         "desc": "Trained strictly on benign behavior. Flags unusual deviations without needing attack labels.",
-        "accent": "#f59e0b",
+        "accent": "#ec7211",
     },
     "heuristic_rules": {
         "tag": "Rule-Based",
@@ -84,19 +84,19 @@ SAMPLE_DESCRIPTIONS = {
 }
 
 SAMPLE_SHORT = {
-    "mixed_activity.json": ("Mixed Activity", "Routine + edge-case benign + 3 attacks", "#f59e0b"),
+    "mixed_activity.json": ("Mixed Activity", "Routine + edge-case benign + 3 attacks", "#ec7211"),
     "privilege_escalation_demo.json": ("Privilege Escalation", "Focused IAM privilege change demo", "#ef4444"),
     "suspicious_activity.json": ("Suspicious Activity", "Concentrated multi-stage IAM attacks", "#ef4444"),
-    "normal_activity.json": ("Normal Activity", "Benign baseline + authorized admin bursts", "#10b981"),
+    "normal_activity.json": ("Normal Activity", "Benign baseline + authorized admin bursts", "#037f0c"),
 }
 
 PLOTLY_LAYOUT_DEFAULTS = dict(
     paper_bgcolor="rgba(255, 255, 255, 0)",
     plot_bgcolor="rgba(255, 255, 255, 0)",
-    font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#475569", size=12),
-    title_font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#0f172a", size=14),
-    title_x=0.01,
-    margin=dict(l=16, r=16, t=58, b=28),
+    font=dict(family="Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color="#414d5c", size=12),
+    title_font=dict(family="Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color="#000716", size=14),
+    title_x=0.0,
+    margin=dict(l=12, r=12, t=54, b=24),
     legend=dict(
         orientation="h",
         yanchor="bottom",
@@ -104,15 +104,15 @@ PLOTLY_LAYOUT_DEFAULTS = dict(
         xanchor="right",
         x=1,
         bgcolor="rgba(255, 255, 255, 0)",
-        font=dict(size=11, color="#334155"),
+        font=dict(size=11, color="#414d5c"),
     ),
     hoverlabel=dict(
         bgcolor="#ffffff",
-        bordercolor="#cbd5e1",
-        font=dict(family="Inter, sans-serif", size=12, color="#0f172a"),
+        bordercolor="#d5dbdb",
+        font=dict(family="Open Sans, sans-serif", size=12, color="#000716"),
     ),
-    xaxis=dict(showgrid=False, zeroline=False, linecolor="#e2e8f0", tickfont=dict(color="#475569")),
-    yaxis=dict(gridcolor="#f1f5f9", zeroline=False, tickfont=dict(color="#475569")),
+    xaxis=dict(showgrid=False, zeroline=False, linecolor="#d5dbdb", tickfont=dict(color="#5f6b7a")),
+    yaxis=dict(gridcolor="#eaeded", zeroline=False, tickfont=dict(color="#5f6b7a")),
 )
 
 
@@ -242,21 +242,21 @@ def apply_pending_actions() -> None:
 # STYLING & UI COMPONENTS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Apply clean, light corporate web-app styling with horizontal top navigation (Stripe / Vercel / GitHub style)."""
+    """Apply authentic AWS Cloudscape Security Console design (full-bleed dark top bar + crisp light workspace)."""
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
         html, body, [class*="css"] {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
             -webkit-font-smoothing: antialiased;
         }
         code, pre, .mono {
-            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+            font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace !important;
         }
 
-        /* Completely remove default Streamlit sidebar & header chrome */
+        /* Remove all stock Streamlit chrome */
         [data-testid="stSidebar"],
         [data-testid="collapsedControl"],
         [data-testid="stSidebarCollapsedControl"],
@@ -269,129 +269,119 @@ def inject_custom_css() -> None:
             display: none !important;
         }
 
-        /* Clean Light Corporate Canvas */
+        /* AWS Cloudscape Light Neutral Canvas */
         .stApp {
-            background-color: #f8fafc !important;
-            color: #0f172a !important;
+            background-color: #f2f3f3 !important;
+            color: #000716 !important;
         }
         .block-container {
-            padding-top: 0.9rem !important;
-            padding-bottom: 3.5rem !important;
+            padding-top: 0 !important;
+            padding-bottom: 3rem !important;
             padding-left: 2.2rem !important;
             padding-right: 2.2rem !important;
-            max-width: 1320px !important;
+            max-width: 1360px !important;
         }
 
-        /* Top Navigation Bar Container */
+        /* Full-Bleed Solid AWS Console Top Bar */
         .st-key-topnav_bar {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 8px 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            background-color: #0f1b2a !important;
+            margin-left: calc(-50vw + 50%) !important;
+            margin-right: calc(-50vw + 50%) !important;
+            padding: 0 calc(50vw - 50% + 2.2rem) !important;
+            border-bottom: 1px solid #232f3e;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 4px rgba(0, 7, 22, 0.12);
+        }
+        .st-key-topnav_bar > div {
+            padding-top: 6px;
+            padding-bottom: 6px;
         }
         .st-key-topnav_bar [data-testid="stHorizontalBlock"] {
             align-items: center;
+            gap: 0.25rem;
         }
 
-        /* Top Nav Brand Lockup */
+        /* Top Bar Brand */
         .top-brand {
             display: flex;
             align-items: center;
             gap: 10px;
             white-space: nowrap;
+            padding: 4px 0;
         }
-        .top-brand-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: #0f172a;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+        .top-brand-badge {
+            background: #ff9900;
+            color: #0f1b2a;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
         }
         .top-brand-name {
             font-size: 0.96rem;
             font-weight: 700;
-            color: #0f172a;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-        .top-brand-tag {
-            font-size: 0.70rem;
-            color: #64748b;
-            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: -0.01em;
         }
 
-        /* Top Nav Tabs (buttons inside topnav_bar) */
+        /* Flat AWS Console Top Nav Links */
         .st-key-topnav_bar .stButton > button {
-            border-radius: 7px !important;
-            padding: 0.42rem 0.65rem !important;
+            border-radius: 0 !important;
+            padding: 0.58rem 0.55rem !important;
             font-size: 0.84rem !important;
             white-space: nowrap !important;
             box-shadow: none !important;
-            min-height: 34px !important;
+            min-height: 40px !important;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 2px solid transparent !important;
+            transition: color 0.12s ease, border-color 0.12s ease !important;
         }
         .st-key-topnav_bar .stButton > button[kind="tertiary"] {
-            background: transparent !important;
-            border: 1px solid transparent !important;
-            color: #475569 !important;
+            color: #c5ced9 !important;
             font-weight: 500 !important;
         }
         .st-key-topnav_bar .stButton > button[kind="tertiary"]:hover {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.05) !important;
         }
         .st-key-topnav_bar .stButton > button[kind="primary"] {
-            background: #eff6ff !important;
-            border: 1px solid #bfdbfe !important;
-            color: #1d4ed8 !important;
-            font-weight: 600 !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            border-bottom: 2px solid #ff9900 !important;
         }
         .st-key-topnav_bar .stButton > button[kind="primary"]:hover {
-            background: #dbeafe !important;
-            color: #1e40af !important;
+            background: rgba(255, 255, 255, 0.05) !important;
         }
         .st-key-topnav_bar [data-testid="stPopover"] > button {
-            background: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            color: #334155 !important;
-            border-radius: 7px !important;
-            font-size: 0.82rem !important;
+            background: #1b2a3d !important;
+            border: 1px solid #35475e !important;
+            color: #e9edf2 !important;
+            border-radius: 4px !important;
+            font-size: 0.80rem !important;
             font-weight: 500 !important;
-            padding: 0.36rem 0.75rem !important;
-            min-height: 34px !important;
+            padding: 0.30rem 0.70rem !important;
+            min-height: 32px !important;
         }
         .st-key-topnav_bar [data-testid="stPopover"] > button:hover {
-            border-color: #cbd5e1 !important;
-            background: #f8fafc !important;
-            color: #0f172a !important;
+            background: #253850 !important;
+            border-color: #536b87 !important;
+            color: #ffffff !important;
         }
 
-        /* Compact Status Badge in Top Nav */
+        /* Status Indicator on Dark Top Bar */
         .nav-status {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 6px;
-            padding: 5px 10px;
-            border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 600;
             white-space: nowrap;
         }
-        .nav-status-online {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-        }
-        .nav-status-offline {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-        }
+        .nav-status-online { color: #68d391; }
+        .nav-status-offline { color: #fc8181; }
         .status-dot {
             width: 7px;
             height: 7px;
@@ -399,279 +389,252 @@ def inject_custom_css() -> None:
             display: inline-block;
         }
 
-        /* Clean Light Scrollbar */
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        /* Crisp Editorial Page Header */
+        /* Compact, Authentic Console Page Header */
         .page-hero {
-            padding: 0 0 16px 0;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .page-eyebrow {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #2563eb;
-            margin-bottom: 4px;
+            margin-bottom: 16px;
         }
         .page-title {
-            font-size: 1.65rem;
+            font-size: 1.48rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            color: #0f172a;
+            color: #000716;
             margin: 0;
-            line-height: 1.2;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
         }
         .page-subtitle {
-            font-size: 0.88rem;
-            color: #64748b;
-            margin-top: 5px;
+            font-size: 0.86rem;
+            color: #5f6b7a;
+            margin-top: 3px;
             margin-bottom: 0;
         }
 
-        /* Active Context Bar */
-        .context-bar {
+        /* Unified AWS CloudWatch Horizontal Metric Strip */
+        .metric-strip {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
+            border: 1px solid #d5dbdb;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+        .metric-cell {
+            padding: 16px 20px;
+            border-right: 1px solid #eaeded;
+        }
+        .metric-cell:last-child {
+            border-right: none;
+        }
+        .metric-label {
+            font-size: 0.80rem;
+            font-weight: 600;
+            color: #5f6b7a;
+            margin-bottom: 6px;
+        }
+        .metric-value {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #000716;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+        .metric-sub {
+            font-size: 0.77rem;
+            color: #5f6b7a;
+            margin-top: 5px;
+        }
+
+        /* Clean Inline Metadata Bar */
+        .meta-line {
+            font-size: 0.83rem;
+            color: #414d5c;
+            background: #ffffff;
+            border: 1px solid #d5dbdb;
+            border-radius: 6px;
             padding: 9px 14px;
-            margin-bottom: 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
         }
-        .ctx-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 0.78rem;
-            color: #0f172a;
-        }
-        .ctx-chip-label {
-            color: #64748b;
-            font-size: 0.68rem;
+        .meta-item b {
+            color: #000716;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+        }
+        .meta-sep {
+            color: #d5dbdb;
         }
 
-        /* Crisp Monochrome Corporate Metric & Info Cards */
+        /* Clean Cloudscape Panel Card */
         .sentinel-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 18px 20px;
+            border: 1px solid #d5dbdb;
+            border-radius: 8px;
+            padding: 16px 20px;
             margin-bottom: 14px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .sentinel-card:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-        }
-        .kpi-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
+            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
         }
         .sentinel-card-title {
-            font-size: 0.74rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748b;
-        }
-        .kpi-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        .sentinel-card-value {
-            font-size: 1.92rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            color: #0f172a;
-            line-height: 1.15;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -0.025em;
-        }
-        .sentinel-card-sub {
-            font-size: 0.79rem;
-            color: #64748b;
-            margin-top: 6px;
+            color: #000716;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #eaeded;
         }
 
-        /* Crisp White Chart Cards */
+        /* Chart Container */
         .stPlotlyChart {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 14px 14px 4px 14px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }
-
-        /* Mini Scenario Cards */
-        .mini-info-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 14px 16px;
-            height: 100%;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }
-
-        /* Subtle Info Callout */
-        .section-banner {
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
-            border-left: 3px solid #2563eb;
-            padding: 11px 16px;
+            border: 1px solid #d5dbdb;
             border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 0.86rem;
-            color: #334155;
+            padding: 14px 16px 6px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
         }
 
-        /* Severity & Signal Badges */
+        /* Subtle Neutral Info Notice */
+        .section-banner {
+            background: #f2f8fd;
+            border: 1px solid #0972d3;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: #000716;
+        }
+
+        /* Crisp Severity Labels */
         .badge-high, .badge-medium, .badge-low {
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 0.71rem;
-            letter-spacing: 0.04em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.72rem;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
             display: inline-block;
         }
         .badge-high {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
+            background: #fdf3f1;
+            color: #d91515;
+            border: 1px solid #f5b5ad;
         }
         .badge-medium {
-            background: #fffbeb;
-            color: #b45309;
-            border: 1px solid #fde68a;
+            background: #fef6e7;
+            color: #8d6605;
+            border: 1px solid #f5d38c;
         }
         .badge-low {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
+            background: #f2fcf3;
+            color: #037f0c;
+            border: 1px solid #a6e3ab;
         }
         .signal-pill {
             display: inline-block;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            color: #1e40af;
-            border-radius: 6px;
-            padding: 2px 8px;
+            background: #f2f3f3;
+            border: 1px solid #d5dbdb;
+            color: #000716;
+            border-radius: 4px;
+            padding: 2px 7px;
             font-size: 0.74rem;
-            margin: 3px 5px 3px 0;
-            font-family: 'JetBrains Mono', monospace;
+            margin: 2px 4px 2px 0;
+            font-family: 'IBM Plex Mono', monospace;
         }
 
-        /* Native Streamlit Containers, Inputs, Tables & Expanders */
+        /* Native Streamlit Widgets Restyled to AWS Cloudscape */
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: #ffffff;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 10px !important;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            border: 1px solid #d5dbdb !important;
+            border-radius: 8px !important;
+            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
         }
         [data-testid="stDataFrame"] {
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
+            border: 1px solid #d5dbdb;
+            border-radius: 8px;
             overflow: hidden;
             background: #ffffff;
         }
         [data-testid="stExpander"] {
             background: #ffffff;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 10px !important;
+            border: 1px solid #d5dbdb !important;
+            border-radius: 8px !important;
         }
         [data-testid="stFileUploaderDropzone"] {
-            background: #f8fafc !important;
-            border: 1.5px dashed #cbd5e1 !important;
-            border-radius: 10px !important;
+            background: #fafafa !important;
+            border: 1px dashed #879596 !important;
+            border-radius: 6px !important;
         }
         .stSelectbox > div > div, .stMultiSelect > div > div, .stTextInput > div > div {
             background-color: #ffffff !important;
-            border-color: #cbd5e1 !important;
-            border-radius: 8px !important;
-            color: #0f172a !important;
+            border-color: #7d8998 !important;
+            border-radius: 6px !important;
+            color: #000716 !important;
         }
 
-        /* Clean Corporate Content Buttons */
+        /* Authentic AWS Cloudscape Action Buttons */
         .stButton > button[kind="primary"] {
-            background: #0f172a !important;
-            border: 1px solid #0f172a !important;
+            background: #0972d3 !important;
+            border: 1px solid #0972d3 !important;
             color: #ffffff !important;
-            font-weight: 600 !important;
-            font-size: 0.85rem !important;
-            border-radius: 8px !important;
-            padding: 0.48rem 1.0rem !important;
-            transition: background 0.15s ease !important;
+            font-weight: 700 !important;
+            font-size: 0.84rem !important;
+            border-radius: 20px !important;
+            padding: 0.44rem 1.15rem !important;
+            transition: background 0.14s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background: #1e293b !important;
+            background: #033160 !important;
+            border-color: #033160 !important;
         }
         .stButton > button[kind="secondary"] {
             background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            color: #0f172a !important;
-            font-weight: 500 !important;
-            font-size: 0.85rem !important;
-            border-radius: 8px !important;
-            transition: border-color 0.15s ease, background 0.15s ease !important;
+            border: 1px solid #0972d3 !important;
+            color: #0972d3 !important;
+            font-weight: 700 !important;
+            font-size: 0.84rem !important;
+            border-radius: 20px !important;
+            padding: 0.44rem 1.15rem !important;
+            transition: background 0.14s ease !important;
         }
         .stButton > button[kind="secondary"]:hover {
-            border-color: #94a3b8 !important;
-            background: #f8fafc !important;
+            background: #f2f8fd !important;
+            color: #033160 !important;
+            border-color: #033160 !important;
         }
         .stDownloadButton > button {
             background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            color: #0f172a !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            font-size: 0.84rem !important;
+            border: 1px solid #5f6b7a !important;
+            color: #000716 !important;
+            border-radius: 20px !important;
+            font-weight: 700 !important;
+            font-size: 0.83rem !important;
         }
         .stDownloadButton > button:hover {
-            border-color: #2563eb !important;
-            color: #1d4ed8 !important;
-            background: #eff6ff !important;
+            background: #f2f3f3 !important;
+            border-color: #000716 !important;
         }
 
-        /* Clean Subtle Footer */
+        /* Clean Corporate Footer */
         .app-footer {
-            margin-top: 42px;
-            padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
+            margin-top: 36px;
+            padding-top: 14px;
+            border-top: 1px solid #d5dbdb;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 0.76rem;
-            color: #64748b;
+            color: #5f6b7a;
         }
 
         h3, h4, h5 {
-            color: #0f172a !important;
-            font-weight: 600 !important;
-            letter-spacing: -0.015em;
+            color: #000716 !important;
+            font-weight: 700 !important;
         }
         hr {
-            border-color: #e2e8f0 !important;
-            margin: 1.4rem 0 !important;
+            border-color: #d5dbdb !important;
+            margin: 1.2rem 0 !important;
         }
         </style>
         """,
@@ -683,7 +646,6 @@ def render_page_hero(eyebrow: str, title: str, subtitle: str) -> None:
     st.markdown(
         f"""
         <div class="page-hero">
-            <div class="page-eyebrow">{html.escape(eyebrow)}</div>
             <h1 class="page-title">{html.escape(title)}</h1>
             <p class="page-subtitle">{html.escape(subtitle)}</p>
         </div>
@@ -692,11 +654,28 @@ def render_page_hero(eyebrow: str, title: str, subtitle: str) -> None:
     )
 
 
+def render_metric_strip(items: list[tuple[str, str, str, str]]) -> None:
+    """Render a single unified AWS CloudWatch-style horizontal metric strip.
+
+    Each item is `(label, value, subtext, value_color)`.
+    """
+    cells = []
+    for label, value, subtext, color in items:
+        cells.append(
+            f'<div class="metric-cell">'
+            f'<div class="metric-label">{html.escape(label)}</div>'
+            f'<div class="metric-value" style="color:{color};">{html.escape(value)}</div>'
+            f'<div class="metric-sub">{html.escape(subtext)}</div>'
+            f"</div>"
+        )
+    st.markdown(f'<div class="metric-strip">{"".join(cells)}</div>', unsafe_allow_html=True)
+
+
 def render_kpi_card(
     title: str,
     value: str,
     subtitle: str = "",
-    accent: str = "#2563eb",
+    accent: str = "#0972d3",
     icon: str = "",
 ) -> None:
     st.markdown(
@@ -1047,80 +1026,62 @@ def page_overview(api_url: str) -> None:
     summary = result["summary"]
     windows_df = pd.DataFrame(result["windows"])
 
-    # Top Context Bar + "Choose Another File / Model" & "Inspect Alerts" actions
-    bar_left, bar_btn1, bar_btn2 = st.columns([3.4, 1.25, 1.05], vertical_alignment="center")
+    # Clean inline metadata bar + actions
+    bar_left, bar_btn1, bar_btn2 = st.columns([3.5, 1.15, 0.95], vertical_alignment="center")
     with bar_left:
         st.markdown(
             f"""
-            <div class="context-bar" style="margin-bottom:0;">
-                <span class="ctx-chip">
-                    <span class="ctx-chip-label">File</span>
-                    <span class="mono">{html.escape(str(result.get('filename', 'uploaded.json')))}</span>
-                </span>
-                <span class="ctx-chip">
-                    <span class="ctx-chip-label">Model</span>
-                    <b>{html.escape(str(result['method_label']))}</b>
-                </span>
-                <span class="ctx-chip">
-                    <span class="ctx-chip-label">Threshold</span>
-                    <span class="mono">{html.escape(str(result['threshold']))}</span>
-                </span>
-                <span class="ctx-chip">
-                    <span class="ctx-chip-label">Span</span>
-                    <span class="mono">{html.escape(str(summary['time_range']['start'])[:16])} → {html.escape(str(summary['time_range']['end'])[:16])}</span>
-                </span>
+            <div class="meta-line">
+                <span class="meta-item">File: <b class="mono">{html.escape(str(result.get('filename', 'uploaded.json')))}</b></span>
+                <span class="meta-sep">|</span>
+                <span class="meta-item">Model: <b>{html.escape(str(result['method_label']))}</b> (threshold <span class="mono">{html.escape(str(result['threshold']))}</span>)</span>
+                <span class="meta-sep">|</span>
+                <span class="meta-item">Range: <span class="mono">{html.escape(str(summary['time_range']['start'])[:16])}</span> to <span class="mono">{html.escape(str(summary['time_range']['end'])[:16])}</span></span>
             </div>
             """,
             unsafe_allow_html=True,
         )
     with bar_btn1:
-        if st.button("Switch File or Model", type="primary", width="stretch", key="overview_switch_btn"):
+        if st.button("Switch File or Model", type="secondary", width="stretch", key="overview_switch_btn"):
             st.session_state["overview_mode"] = "choose"
             save_persisted_state()
             st.rerun()
     with bar_btn2:
-        if st.button("Inspect Alerts", type="secondary", width="stretch", key="overview_to_alerts_btn"):
+        if st.button("Inspect Alerts", type="primary", width="stretch", key="overview_to_alerts_btn"):
             st.session_state["_pending_page"] = "Security Alerts"
             st.rerun()
 
     st.markdown("")
 
-    # KPI Row
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        render_kpi_card(
-            "Analyzed Events",
-            f"{summary['total_events']:,}",
-            f"{summary['total_windows']:,} fifteen-min windows",
-            accent="#2563eb",
-            icon="📡",
-        )
-    with k2:
-        render_kpi_card(
-            "Unique Identities",
-            f"{summary['unique_identities']}",
-            "Normalized IAM users & roles",
-            accent="#818cf8",
-            icon="👤",
-        )
-    with k3:
-        anom_color = "#f59e0b" if summary["anomalies_detected"] > 0 else "#10b981"
-        render_kpi_card(
-            "Detected Anomalies",
-            f"{summary['anomalies_detected']}",
-            f"{summary['normal_windows']:,} normal windows",
-            accent=anom_color,
-            icon="⚠️",
-        )
-    with k4:
-        high_color = "#f43f5e" if summary["high_risk_alerts"] > 0 else "#10b981"
-        render_kpi_card(
-            "High-Risk Alerts",
-            f"{summary['high_risk_alerts']}",
-            f"Medium: {summary['medium_risk_alerts']} · Low: {summary['low_risk_alerts']}",
-            accent=high_color,
-            icon="🛡️",
-        )
+    # Unified AWS CloudWatch-style KPI strip
+    render_metric_strip(
+        [
+            (
+                "Analyzed events",
+                f"{summary['total_events']:,}",
+                f"{summary['total_windows']:,} windows (15 min)",
+                "#000716",
+            ),
+            (
+                "Unique identities",
+                f"{summary['unique_identities']}",
+                "Normalized IAM users and roles",
+                "#000716",
+            ),
+            (
+                "Detected anomalies",
+                f"{summary['anomalies_detected']}",
+                f"{summary['normal_windows']:,} normal windows",
+                "#d91515" if summary["anomalies_detected"] > 0 else "#037f0c",
+            ),
+            (
+                "High-risk alerts",
+                f"{summary['high_risk_alerts']}",
+                f"Medium: {summary['medium_risk_alerts']} · Low: {summary['low_risk_alerts']}",
+                "#d91515" if summary["high_risk_alerts"] > 0 else "#037f0c",
+            ),
+        ]
+    )
 
     st.markdown("---")
     c1, c2 = st.columns([1, 2])
@@ -1138,7 +1099,7 @@ def page_overview(api_url: str) -> None:
             values="Count",
             hole=0.62,
             color="Status",
-            color_discrete_map={"Normal Windows": "#2563eb", "Anomalous Windows": "#f43f5e"},
+            color_discrete_map={"Normal Windows": "#0972d3", "Anomalous Windows": "#d91515"},
             title="Normal vs. Anomalous Windows",
         )
         fig_pie.update_traces(textinfo="percent", textfont_size=12)
@@ -1163,7 +1124,7 @@ def page_overview(api_url: str) -> None:
             x="window_start",
             y="events",
             color="Status",
-            color_discrete_map={"Normal": "#2563eb", "Anomalous": "#f43f5e"},
+            color_discrete_map={"Normal": "#0972d3", "Anomalous": "#d91515"},
             title="Activity Timeline (15-Minute Windows)",
             labels={"window_start": "Window Start (UTC)", "events": "CloudTrail Events"},
         )
@@ -1177,7 +1138,7 @@ def page_overview(api_url: str) -> None:
             x="risk_score",
             nbins=25,
             color="Status",
-            color_discrete_map={"Normal": "#2563eb", "Anomalous": "#f43f5e"},
+            color_discrete_map={"Normal": "#0972d3", "Anomalous": "#d91515"},
             title="Risk Score Distribution",
             labels={"risk_score": "Risk Score (0-100)", "count": "Window Count"},
         )
@@ -1208,7 +1169,7 @@ def page_overview(api_url: str) -> None:
             x="identity",
             y="max_risk",
             color="anomalies",
-            color_continuous_scale=["#2563eb", "#f59e0b", "#f43f5e"],
+            color_continuous_scale=["#0972d3", "#ec7211", "#d91515"],
             title="Peak Risk Score by Identity",
             labels={"identity": "Identity", "max_risk": "Peak Risk Score", "anomalies": "Alert Count"},
         )
@@ -1240,44 +1201,39 @@ def page_analyze(api_url: str) -> None:
     with header_l:
         st.subheader(f"Results — `{result.get('filename', 'uploaded.json')}` ({result['method_label']})")
     with header_r:
-        if st.button("📊 Open in Security Overview", type="secondary", width="stretch", key="analyze_to_overview"):
+        if st.button("Open in Overview", type="secondary", width="stretch", key="analyze_to_overview"):
             st.session_state["_pending_page"] = "Overview"
             st.session_state["_pending_overview_mode"] = "results"
             st.rerun()
 
-    v1, v2, v3, v4 = st.columns(4)
-    with v1:
-        render_kpi_card(
-            "Schema Validation",
-            "PASSED" if val["is_valid"] else "FAILED",
-            f"{val['valid_records']:,} / {val['total_records']:,} valid records",
-            accent="#10b981" if val["is_valid"] else "#f43f5e",
-            icon="✅" if val["is_valid"] else "❌",
-        )
-    with v2:
-        render_kpi_card(
-            "Analyzed Windows",
-            f"{summary['total_windows']:,}",
-            f"{summary['unique_identities']} normalized identities",
-            accent="#2563eb",
-            icon="🪟",
-        )
-    with v3:
-        render_kpi_card(
-            "Anomalies Detected",
-            f"{summary['anomalies_detected']}",
-            f"Method: {result['method_label']}",
-            accent="#f43f5e" if summary["anomalies_detected"] else "#10b981",
-            icon="🚨",
-        )
-    with v4:
-        render_kpi_card(
-            "High / Medium Alerts",
-            f"{summary['high_risk_alerts']} / {summary['medium_risk_alerts']}",
-            f"Decision threshold: {result['threshold']}",
-            accent="#f59e0b",
-            icon="⚡",
-        )
+    render_metric_strip(
+        [
+            (
+                "Schema validation",
+                "PASSED" if val["is_valid"] else "FAILED",
+                f"{val['valid_records']:,} / {val['total_records']:,} valid records",
+                "#037f0c" if val["is_valid"] else "#d91515",
+            ),
+            (
+                "Analyzed windows",
+                f"{summary['total_windows']:,}",
+                f"{summary['unique_identities']} normalized identities",
+                "#000716",
+            ),
+            (
+                "Anomalies detected",
+                f"{summary['anomalies_detected']}",
+                f"Model: {result['method_label']}",
+                "#d91515" if summary["anomalies_detected"] else "#037f0c",
+            ),
+            (
+                "High / Medium alerts",
+                f"{summary['high_risk_alerts']} / {summary['medium_risk_alerts']}",
+                f"Decision threshold: {result['threshold']}",
+                "#000716",
+            ),
+        ]
+    )
 
     st.subheader("Interactive Window Results")
     df = pd.DataFrame(result["windows"])
@@ -1393,15 +1349,14 @@ def page_alerts() -> None:
     med_cnt = int((alerts_df["severity"] == "Medium").sum())
     low_cnt = int((alerts_df["severity"] == "Low").sum())
 
-    a1, a2, a3, a4 = st.columns(4)
-    with a1:
-        render_kpi_card("Total Alerts", f"{len(alerts)}", f"File: {result.get('filename', 'uploaded.json')}", "#2563eb", "🚨")
-    with a2:
-        render_kpi_card("High Severity", f"{high_cnt}", "Immediate investigation", "#f43f5e", "🔴")
-    with a3:
-        render_kpi_card("Medium Severity", f"{med_cnt}", "Review recommended", "#f59e0b", "🟠")
-    with a4:
-        render_kpi_card("Low Severity", f"{low_cnt}", f"Model: {result['method_label']}", "#10b981", "🟢")
+    render_metric_strip(
+        [
+            ("Total alerts", f"{len(alerts)}", f"File: {result.get('filename', 'uploaded.json')}", "#000716"),
+            ("High severity", f"{high_cnt}", "Immediate investigation", "#d91515" if high_cnt else "#037f0c"),
+            ("Medium severity", f"{med_cnt}", "Review recommended", "#8d6605" if med_cnt else "#5f6b7a"),
+            ("Low severity", f"{low_cnt}", f"Model: {result['method_label']}", "#037f0c"),
+        ]
+    )
 
     top_left, top_right = st.columns([3, 1.1], vertical_alignment="center")
     with top_left:
@@ -1544,9 +1499,9 @@ def page_alerts() -> None:
             y="eventName",
             color="category",
             color_discrete_map={
-                "Error / Denied": "#f43f5e",
-                "Write / Auth": "#f59e0b",
-                "Read-Only": "#2563eb",
+                "Error / Denied": "#d91515",
+                "Write / Auth": "#ec7211",
+                "Read-Only": "#0972d3",
             },
             hover_data=["eventSource", "sourceIPAddress", "awsRegion", "errorCode"],
             title=f"Event Timeline for {selected_alert['identity']} ({selected_alert['window_start']})",
@@ -1600,24 +1555,25 @@ def page_model_comparison(api_url: str) -> None:
         "random_forest": "Random Forest",
     }
 
-    # Highlight KPI Row for the 3 models
-    m1, m2, m3 = st.columns(3)
-    for col, key, accent, icon in [
-        (m1, "heuristic_rules", "#2563eb", "📏"),
-        (m2, "isolation_forest", "#f59e0b", "🌲"),
-        (m3, "random_forest", "#10b981", "🎯"),
+    # Unified metric strip for the 3 models
+    strip_items = []
+    for key, color in [
+        ("heuristic_rules", "#0972d3"),
+        ("isolation_forest", "#ec7211"),
+        ("random_forest", "#037f0c"),
     ]:
         m = models[key]
         dd = m["detection_delay"]
         delay_txt = f"{dd['mean_delay_minutes']:.2f} min" if dd["mean_delay_minutes"] is not None else "N/A"
-        with col:
-            render_kpi_card(
-                f"{display_names[key]} (F1-Score)",
+        strip_items.append(
+            (
+                f"{display_names[key]} (F1-score)",
                 f"{m['f1_score']:.4f}",
-                f"Incidents: {dd['detected_instances']}/{dd['total_instances']} · FPR: {m['false_positive_rate']:.4f} · Avg Delay: {delay_txt}",
-                accent=accent,
-                icon=icon,
+                f"Incidents {dd['detected_instances']}/{dd['total_instances']} · FPR {m['false_positive_rate']:.4f} · Delay {delay_txt}",
+                color,
             )
+        )
+    render_metric_strip(strip_items)
 
     rows = []
     for key in ["heuristic_rules", "isolation_forest", "random_forest"]:
@@ -1653,7 +1609,7 @@ def page_model_comparison(api_url: str) -> None:
         y="Score",
         color="Model",
         barmode="group",
-        color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
+        color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
         title="Classification Metrics Comparison (Test Split)",
         range_y=[0, 1.08],
     )
@@ -1705,7 +1661,7 @@ def page_model_comparison(api_url: str) -> None:
             color="Model",
             barmode="group",
             text="Detected",
-            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
             title="Scenario Recall (Incident-Level)",
             range_y=[0, 1.18],
         )
@@ -1731,7 +1687,7 @@ def page_model_comparison(api_url: str) -> None:
             y="FPR",
             color="Model",
             barmode="group",
-            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
             title="False Positive Rate per Identity (Benign Test Windows)",
         )
         fig_fpr.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1761,7 +1717,7 @@ def page_model_comparison(api_url: str) -> None:
             y="Delay (min)",
             color="Model",
             points="all",
-            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
             title="Detection Delay Distribution (Detected Incidents Only)",
         )
         fig_delay.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1880,16 +1836,8 @@ def render_top_navbar() -> tuple[str, str]:
             st.markdown(
                 """
                 <div class="top-brand">
-                    <div class="top-brand-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            <path d="M9 12l2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="top-brand-name">CloudTrail Sentinel</div>
-                        <div class="top-brand-tag">IAM Threat Detection</div>
-                    </div>
+                    <span class="top-brand-badge">IAM</span>
+                    <span class="top-brand-name">CloudTrail Sentinel</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
