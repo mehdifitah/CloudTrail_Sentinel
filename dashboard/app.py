@@ -242,17 +242,11 @@ def apply_pending_actions() -> None:
 # STYLING & UI COMPONENTS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Apply clean, airy, light-mode corporate SaaS design (Stripe / AWS Console / Linear Light)."""
+    """Apply clean, light corporate web-app styling with horizontal top navigation (Stripe / Vercel / GitHub style)."""
     st.markdown(
         """
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-        @keyframes pulseLiveLight {
-            0%   { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.50); }
-            70%  { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.00); }
-            100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.00); }
-        }
 
         html, body, [class*="css"] {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
@@ -262,28 +256,147 @@ def inject_custom_css() -> None:
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
         }
 
-        /* Hide stock Streamlit chrome */
-        #MainMenu, footer, [data-testid="stDeployButton"], [data-testid="stDecoration"] {
+        /* Completely remove default Streamlit sidebar & header chrome */
+        [data-testid="stSidebar"],
+        [data-testid="collapsedControl"],
+        [data-testid="stSidebarCollapsedControl"],
+        [data-testid="stHeader"],
+        [data-testid="stToolbar"],
+        [data-testid="stDeployButton"],
+        [data-testid="stDecoration"],
+        #MainMenu,
+        footer {
             display: none !important;
         }
-        [data-testid="stHeader"] {
-            background: rgba(248, 250, 252, 0.90) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e2e8f0;
-            height: 3.0rem;
-        }
 
-        /* Clean Light Cool-Gray Page Canvas */
+        /* Clean Light Corporate Canvas */
         .stApp {
             background-color: #f8fafc !important;
             color: #0f172a !important;
         }
         .block-container {
-            padding-top: 2.0rem !important;
+            padding-top: 0.9rem !important;
             padding-bottom: 3.5rem !important;
-            padding-left: 2.4rem !important;
-            padding-right: 2.4rem !important;
-            max-width: 1400px;
+            padding-left: 2.2rem !important;
+            padding-right: 2.2rem !important;
+            max-width: 1320px !important;
+        }
+
+        /* Top Navigation Bar Container */
+        .st-key-topnav_bar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 8px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .st-key-topnav_bar [data-testid="stHorizontalBlock"] {
+            align-items: center;
+        }
+
+        /* Top Nav Brand Lockup */
+        .top-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        .top-brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .top-brand-name {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .top-brand-tag {
+            font-size: 0.70rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Top Nav Tabs (buttons inside topnav_bar) */
+        .st-key-topnav_bar .stButton > button {
+            border-radius: 7px !important;
+            padding: 0.42rem 0.65rem !important;
+            font-size: 0.84rem !important;
+            white-space: nowrap !important;
+            box-shadow: none !important;
+            min-height: 34px !important;
+        }
+        .st-key-topnav_bar .stButton > button[kind="tertiary"] {
+            background: transparent !important;
+            border: 1px solid transparent !important;
+            color: #475569 !important;
+            font-weight: 500 !important;
+        }
+        .st-key-topnav_bar .stButton > button[kind="tertiary"]:hover {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+        .st-key-topnav_bar .stButton > button[kind="primary"] {
+            background: #eff6ff !important;
+            border: 1px solid #bfdbfe !important;
+            color: #1d4ed8 !important;
+            font-weight: 600 !important;
+        }
+        .st-key-topnav_bar .stButton > button[kind="primary"]:hover {
+            background: #dbeafe !important;
+            color: #1e40af !important;
+        }
+        .st-key-topnav_bar [data-testid="stPopover"] > button {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #334155 !important;
+            border-radius: 7px !important;
+            font-size: 0.82rem !important;
+            font-weight: 500 !important;
+            padding: 0.36rem 0.75rem !important;
+            min-height: 34px !important;
+        }
+        .st-key-topnav_bar [data-testid="stPopover"] > button:hover {
+            border-color: #cbd5e1 !important;
+            background: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+        /* Compact Status Badge in Top Nav */
+        .nav-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .nav-status-online {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+        .nav-status-offline {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
         }
 
         /* Clean Light Scrollbar */
@@ -292,124 +405,10 @@ def inject_custom_css() -> None:
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Pure White Corporate Sidebar */
-        [data-testid="stSidebar"] {
-            background-color: #ffffff !important;
-            border-right: 1px solid #e2e8f0 !important;
-        }
-        [data-testid="stSidebar"] > div:first-child {
-            padding-top: 1.2rem;
-        }
-        .nav-section-label {
-            font-size: 0.69rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #94a3b8;
-            margin: 16px 6px 8px 6px;
-        }
-        [data-testid="stSidebar"] .stRadio > div {
-            gap: 3px;
-        }
-        [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label > div:first-child {
-            display: none !important;
-        }
-        [data-testid="stSidebar"] .stRadio label {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            padding: 0.56rem 0.85rem !important;
-            width: 100%;
-            font-size: 0.875rem !important;
-            font-weight: 500;
-            color: #475569 !important;
-            transition: background 0.14s ease, color 0.14s ease;
-            cursor: pointer;
-        }
-        [data-testid="stSidebar"] .stRadio label:hover {
-            background: #f1f5f9;
-            color: #0f172a !important;
-        }
-        [data-testid="stSidebar"] .stRadio label:has(input:checked) {
-            background: #eff6ff !important;
-            border: 1px solid #bfdbfe !important;
-            color: #1d4ed8 !important;
-            font-weight: 600;
-        }
-        [data-testid="stSidebar"] .stRadio label:has(input:checked) p {
-            color: #1d4ed8 !important;
-            font-weight: 600 !important;
-        }
-
-        /* Clean Vector Logo Lockup */
-        .sidebar-brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 4px 4px 16px 4px;
-            border-bottom: 1px solid #e2e8f0;
-            margin-bottom: 10px;
-        }
-        .brand-mark {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
-        }
-        .sidebar-brand-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #0f172a;
-            line-height: 1.2;
-        }
-        .sidebar-brand-sub {
-            font-size: 0.72rem;
-            color: #64748b;
-            margin-top: 2px;
-        }
-
-        /* Status Indicator */
-        .status-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            width: 100%;
-        }
-        .status-online {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-        }
-        .status-online .status-dot {
-            animation: pulseLiveLight 2.4s infinite;
-        }
-        .status-offline {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-        }
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        /* Clean Light Page Header */
+        /* Crisp Editorial Page Header */
         .page-hero {
-            padding: 0 0 18px 0;
-            margin-bottom: 22px;
+            padding: 0 0 16px 0;
+            margin-bottom: 20px;
             border-bottom: 1px solid #e2e8f0;
         }
         .page-eyebrow {
@@ -418,10 +417,10 @@ def inject_custom_css() -> None:
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: #2563eb;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .page-title {
-            font-size: 1.75rem;
+            font-size: 1.65rem;
             font-weight: 700;
             letter-spacing: -0.025em;
             color: #0f172a;
@@ -429,57 +428,56 @@ def inject_custom_css() -> None:
             line-height: 1.2;
         }
         .page-subtitle {
-            font-size: 0.89rem;
+            font-size: 0.88rem;
             color: #64748b;
-            margin-top: 6px;
+            margin-top: 5px;
             margin-bottom: 0;
         }
 
-        /* Active Context Strip */
+        /* Active Context Bar */
         .context-bar {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 18px;
+            padding: 9px 14px;
+            margin-bottom: 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .ctx-chip {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 6px;
             padding: 4px 10px;
-            font-size: 0.79rem;
+            font-size: 0.78rem;
             color: #0f172a;
         }
         .ctx-chip-label {
             color: #64748b;
-            font-size: 0.69rem;
+            font-size: 0.68rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
 
-        /* Crisp Pure White Metric & Info Cards */
+        /* Crisp Monochrome Corporate Metric & Info Cards */
         .sentinel-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 18px 20px;
             margin-bottom: 14px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .sentinel-card:hover {
             border-color: #cbd5e1;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
         }
         .kpi-top {
             display: flex;
@@ -488,10 +486,10 @@ def inject_custom_css() -> None:
             margin-bottom: 10px;
         }
         .sentinel-card-title {
-            font-size: 0.73rem;
+            font-size: 0.74rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: #64748b;
         }
         .kpi-dot {
@@ -501,7 +499,7 @@ def inject_custom_css() -> None:
             display: inline-block;
         }
         .sentinel-card-value {
-            font-size: 1.98rem;
+            font-size: 1.92rem;
             font-weight: 700;
             color: #0f172a;
             line-height: 1.15;
@@ -518,10 +516,10 @@ def inject_custom_css() -> None:
         .stPlotlyChart {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 14px 14px 4px 14px;
             margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
         /* Mini Scenario Cards */
@@ -532,28 +530,23 @@ def inject_custom_css() -> None:
             padding: 14px 16px;
             height: 100%;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .mini-info-card:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
         }
 
-        /* Clean Info Callout */
+        /* Subtle Info Callout */
         .section-banner {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
             border-left: 3px solid #2563eb;
-            padding: 12px 16px;
+            padding: 11px 16px;
             border-radius: 8px;
             margin-bottom: 18px;
-            font-size: 0.87rem;
-            color: #1e3a8a;
+            font-size: 0.86rem;
+            color: #334155;
         }
 
-        /* Semantic Severity & Signal Badges */
+        /* Severity & Signal Badges */
         .badge-high, .badge-medium, .badge-low {
-            padding: 2px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
             font-weight: 600;
             font-size: 0.71rem;
@@ -588,49 +581,12 @@ def inject_custom_css() -> None:
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Sidebar Active Analysis Box */
-        .sidebar-session-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px 13px;
-            margin-top: 10px;
-            margin-bottom: 12px;
-            font-size: 0.79rem;
-        }
-        .sidebar-session-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 4px 0;
-            gap: 8px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .sidebar-session-row:last-child { border-bottom: none; }
-        .sidebar-session-label { color: #64748b; font-size: 0.74rem; }
-        .sidebar-session-val {
-            color: #0f172a;
-            font-weight: 600;
-            text-align: right;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .sidebar-footer {
-            margin-top: 18px;
-            padding-top: 12px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 0.72rem;
-            color: #64748b;
-            line-height: 1.5;
-        }
-
         /* Native Streamlit Containers, Inputs, Tables & Expanders */
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: #ffffff;
             border: 1px solid #e2e8f0 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            border-radius: 10px !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         [data-testid="stDataFrame"] {
             border: 1px solid #e2e8f0;
@@ -655,49 +611,59 @@ def inject_custom_css() -> None:
             color: #0f172a !important;
         }
 
-        /* Clean Corporate Buttons */
+        /* Clean Corporate Content Buttons */
         .stButton > button[kind="primary"] {
-            background: #2563eb !important;
-            border: 1px solid #1d4ed8 !important;
+            background: #0f172a !important;
+            border: 1px solid #0f172a !important;
             color: #ffffff !important;
             font-weight: 600 !important;
-            font-size: 0.86rem !important;
+            font-size: 0.85rem !important;
             border-radius: 8px !important;
-            padding: 0.50rem 1.0rem !important;
-            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+            padding: 0.48rem 1.0rem !important;
             transition: background 0.15s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background: #1d4ed8 !important;
+            background: #1e293b !important;
         }
         .stButton > button[kind="secondary"] {
             background: #ffffff !important;
             border: 1px solid #cbd5e1 !important;
-            color: #1e293b !important;
+            color: #0f172a !important;
             font-weight: 500 !important;
-            font-size: 0.86rem !important;
+            font-size: 0.85rem !important;
             border-radius: 8px !important;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             transition: border-color 0.15s ease, background 0.15s ease !important;
         }
         .stButton > button[kind="secondary"]:hover {
-            border-color: #2563eb !important;
+            border-color: #94a3b8 !important;
             background: #f8fafc !important;
-            color: #1d4ed8 !important;
         }
         .stDownloadButton > button {
             background: #ffffff !important;
             border: 1px solid #cbd5e1 !important;
-            color: #1e293b !important;
+            color: #0f172a !important;
             border-radius: 8px !important;
             font-weight: 600 !important;
-            font-size: 0.85rem !important;
+            font-size: 0.84rem !important;
         }
         .stDownloadButton > button:hover {
             border-color: #2563eb !important;
-            background: #eff6ff !important;
             color: #1d4ed8 !important;
+            background: #eff6ff !important;
         }
+
+        /* Clean Subtle Footer */
+        .app-footer {
+            margin-top: 42px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
         h3, h4, h5 {
             color: #0f172a !important;
             font-weight: 600 !important;
@@ -730,12 +696,12 @@ def render_kpi_card(
     title: str,
     value: str,
     subtitle: str = "",
-    accent: str = "#3b82f6",
+    accent: str = "#2563eb",
     icon: str = "",
 ) -> None:
     st.markdown(
         f"""
-        <div class="sentinel-card" style="border-top: 2px solid {accent};">
+        <div class="sentinel-card">
             <div class="kpi-top">
                 <div class="sentinel-card-title">{html.escape(title)}</div>
                 <span class="kpi-dot" style="background:{accent};"></span>
@@ -1896,118 +1862,113 @@ def page_about() -> None:
 
 
 # ---------------------------------------------------------------------------
-# MAIN APP ENTRYPOINT
+# TOP NAVIGATION BAR & MAIN APP ENTRYPOINT
 # ---------------------------------------------------------------------------
-def main() -> None:
-    st.set_page_config(
-        page_title="CloudTrail Sentinel",
-        page_icon="🛡️",
-        layout="wide",
-        initial_sidebar_state="expanded",
-    )
-    inject_custom_css()
-    init_persisted_state()
-    apply_pending_actions()
+def render_top_navbar() -> tuple[str, str]:
+    """Render clean horizontal top navigation bar (no sidebar)."""
+    current_page = st.session_state.get("nav_page", "Overview")
+    if current_page not in PAGES:
+        current_page = "Overview"
 
-    with st.sidebar:
-        st.markdown(
-            """
-            <div class="sidebar-brand">
-                <div class="brand-mark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="M9 12l2 2 4-4"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="sidebar-brand-title">CloudTrail Sentinel</div>
-                    <div class="sidebar-brand-sub">AWS IAM Threat Detection</div>
-                </div>
-            </div>
-            <div class="nav-section-label">Workspace</div>
-            """,
-            unsafe_allow_html=True,
-        )
+    api_url = st.session_state.get("api_url", DEFAULT_API_URL)
+    online, health_info = api_health(api_url)
 
-        page = st.radio(
-            "Navigation",
-            options=PAGES,
-            format_func=lambda p: p,
-            key="nav_page",
-            on_change=save_persisted_state,
-            label_visibility="collapsed",
-        )
+    with st.container(key="topnav_bar"):
+        cols = st.columns([2.25, 0.90, 1.15, 1.25, 1.45, 0.72, 1.15, 0.98], vertical_alignment="center")
 
-        st.markdown('<div class="nav-section-label" style="margin-top:20px;">System</div>', unsafe_allow_html=True)
-        api_url = st.session_state.get("api_url", DEFAULT_API_URL)
-        online, health_info = api_health(api_url)
-        if online:
+        with cols[0]:
             st.markdown(
-                '<div class="status-pill status-online">'
-                '<span class="status-dot" style="background:#10b981;"></span>'
-                "API Connected"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-            if not health_info.get("models_ready", False):
-                st.warning("Trained models not loaded yet.")
-        else:
-            st.markdown(
-                '<div class="status-pill status-offline">'
-                '<span class="status-dot" style="background:#ef4444;"></span>'
-                "API Offline"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-            st.caption("Run: `python -m uvicorn api.main:app --port 8000`")
-
-        active = st.session_state.get("analysis_result")
-        if active:
-            anom_cnt = active["summary"]["anomalies_detected"]
-            anom_color = "#dc2626" if anom_cnt > 0 else "#059669"
-            st.markdown(
-                f"""
-                <div class="sidebar-session-box">
-                    <div class="sentinel-card-title" style="margin-bottom:6px;">Active Run</div>
-                    <div class="sidebar-session-row">
-                        <span class="sidebar-session-label">File</span>
-                        <span class="sidebar-session-val mono">{html.escape(str(active.get('filename', 'uploaded.json')))}</span>
+                """
+                <div class="top-brand">
+                    <div class="top-brand-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
                     </div>
-                    <div class="sidebar-session-row">
-                        <span class="sidebar-session-label">Model</span>
-                        <span class="sidebar-session-val">{html.escape(str(active['method_label']))}</span>
-                    </div>
-                    <div class="sidebar-session-row">
-                        <span class="sidebar-session-label">Alerts</span>
-                        <span class="sidebar-session-val" style="color:{anom_color};">{anom_cnt}</span>
+                    <div>
+                        <div class="top-brand-name">CloudTrail Sentinel</div>
+                        <div class="top-brand-tag">IAM Threat Detection</div>
                     </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-            if st.button("Switch File or Model", type="secondary", width="stretch", key="sidebar_switch_btn"):
-                st.session_state["_pending_page"] = "Overview"
-                st.session_state["_pending_overview_mode"] = "choose"
-                st.rerun()
 
-        with st.expander("Connection Settings", expanded=not online):
-            st.text_input(
-                "FastAPI Backend URL",
-                key="api_url",
-                on_change=save_persisted_state,
-            )
+        for idx, page_name in enumerate(PAGES, start=1):
+            with cols[idx]:
+                is_active = current_page == page_name
+                if st.button(
+                    page_name,
+                    type="primary" if is_active else "tertiary",
+                    width="stretch",
+                    key=f"topnav_btn_{PAGE_SLUGS[page_name]}",
+                ):
+                    if not is_active:
+                        st.session_state["nav_page"] = page_name
+                        save_persisted_state()
+                        st.rerun()
 
-        st.markdown(
-            """
-            <div class="sidebar-footer">
-                EMSI · Project 13<br>
-                Fitah Mehdi &amp; Gammal Oussama
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        with cols[6]:
+            if online:
+                st.markdown(
+                    '<div style="text-align:right;">'
+                    '<span class="nav-status nav-status-online">'
+                    '<span class="status-dot" style="background:#059669;"></span>API Online'
+                    "</span></div>",
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    '<div style="text-align:right;">'
+                    '<span class="nav-status nav-status-offline">'
+                    '<span class="status-dot" style="background:#dc2626;"></span>API Offline'
+                    "</span></div>",
+                    unsafe_allow_html=True,
+                )
 
-    api_url = st.session_state.get("api_url", DEFAULT_API_URL)
+        with cols[7]:
+            with st.popover("Settings", width="stretch"):
+                st.markdown("**Backend Connection**")
+                st.text_input(
+                    "FastAPI Backend URL",
+                    key="api_url",
+                    on_change=save_persisted_state,
+                )
+                if not online:
+                    st.caption("Start backend: `python -m uvicorn api.main:app --port 8000`")
+                elif not health_info.get("models_ready", False):
+                    st.warning("Trained models not loaded yet.")
+
+                active = st.session_state.get("analysis_result")
+                if active:
+                    st.markdown("---")
+                    st.markdown("**Active Analysis**")
+                    st.caption(
+                        f"File: `{active.get('filename', 'uploaded.json')}`  \n"
+                        f"Model: **{active['method_label']}**  \n"
+                        f"Alerts: **{active['summary']['anomalies_detected']}**"
+                    )
+                    if st.button("Switch File or Model", type="secondary", width="stretch", key="topnav_switch_btn"):
+                        st.session_state["_pending_page"] = "Overview"
+                        st.session_state["_pending_overview_mode"] = "choose"
+                        st.rerun()
+
+    return st.session_state.get("nav_page", "Overview"), st.session_state.get("api_url", DEFAULT_API_URL)
+
+
+def main() -> None:
+    st.set_page_config(
+        page_title="CloudTrail Sentinel",
+        page_icon="🛡️",
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
+    inject_custom_css()
+    init_persisted_state()
+    apply_pending_actions()
+
+    page, api_url = render_top_navbar()
 
     if page == "Overview":
         page_overview(api_url)
@@ -2019,6 +1980,16 @@ def main() -> None:
         page_model_comparison(api_url)
     else:
         page_about()
+
+    st.markdown(
+        """
+        <div class="app-footer">
+            <span><b>CloudTrail Sentinel</b> &middot; AWS IAM Anomaly Detection</span>
+            <span>EMSI Project 13 &middot; Fitah Mehdi &amp; Gammal Oussama</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
