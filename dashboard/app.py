@@ -47,9 +47,9 @@ PAGE_SLUGS = {
 SLUG_TO_PAGE = {v: k for k, v in PAGE_SLUGS.items()}
 
 SEVERITY_COLORS = {
-    "High": "#ef4444",
-    "Medium": "#ec7211",
-    "Low": "#037f0c",
+    "High": "#e11d48",
+    "Medium": "#d97706",
+    "Low": "#0d9488",
 }
 
 METHOD_LABELS_FALLBACK = {
@@ -62,17 +62,17 @@ METHOD_META = {
     "random_forest": {
         "tag": "Supervised ML",
         "desc": "Trained on labeled benign & malicious windows. High precision on known IAM attack patterns.",
-        "accent": "#037f0c",
+        "accent": "#0d9488",
     },
     "isolation_forest": {
         "tag": "Unsupervised ML",
         "desc": "Trained strictly on benign behavior. Flags unusual deviations without needing attack labels.",
-        "accent": "#ec7211",
+        "accent": "#d97706",
     },
     "heuristic_rules": {
         "tag": "Rule-Based",
         "desc": "Transparent weighted security rules with explicit per-rule scoring and explanations.",
-        "accent": "#3b82f6",
+        "accent": "#4f46e5",
     },
 }
 
@@ -84,19 +84,19 @@ SAMPLE_DESCRIPTIONS = {
 }
 
 SAMPLE_SHORT = {
-    "mixed_activity.json": ("Mixed Activity", "Routine + edge-case benign + 3 attacks", "#ec7211"),
-    "privilege_escalation_demo.json": ("Privilege Escalation", "Focused IAM privilege change demo", "#ef4444"),
-    "suspicious_activity.json": ("Suspicious Activity", "Concentrated multi-stage IAM attacks", "#ef4444"),
-    "normal_activity.json": ("Normal Activity", "Benign baseline + authorized admin bursts", "#037f0c"),
+    "mixed_activity.json": ("Mixed Activity", "Routine + edge-case benign + 3 attacks", "#d97706"),
+    "privilege_escalation_demo.json": ("Privilege Escalation", "Focused IAM privilege change demo", "#e11d48"),
+    "suspicious_activity.json": ("Suspicious Activity", "Concentrated multi-stage IAM attacks", "#e11d48"),
+    "normal_activity.json": ("Normal Activity", "Benign baseline + authorized admin bursts", "#0d9488"),
 }
 
 PLOTLY_LAYOUT_DEFAULTS = dict(
     paper_bgcolor="rgba(255, 255, 255, 0)",
     plot_bgcolor="rgba(255, 255, 255, 0)",
-    font=dict(family="Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color="#414d5c", size=12),
-    title_font=dict(family="Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color="#000716", size=14),
+    font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#52525b", size=12),
+    title_font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#18181b", size=14),
     title_x=0.0,
-    margin=dict(l=12, r=12, t=54, b=24),
+    margin=dict(l=14, r=14, t=54, b=24),
     legend=dict(
         orientation="h",
         yanchor="bottom",
@@ -104,15 +104,15 @@ PLOTLY_LAYOUT_DEFAULTS = dict(
         xanchor="right",
         x=1,
         bgcolor="rgba(255, 255, 255, 0)",
-        font=dict(size=11, color="#414d5c"),
+        font=dict(size=11, color="#52525b"),
     ),
     hoverlabel=dict(
         bgcolor="#ffffff",
-        bordercolor="#d5dbdb",
-        font=dict(family="Open Sans, sans-serif", size=12, color="#000716"),
+        bordercolor="#e4e4e7",
+        font=dict(family="Inter, sans-serif", size=12, color="#18181b"),
     ),
-    xaxis=dict(showgrid=False, zeroline=False, linecolor="#d5dbdb", tickfont=dict(color="#5f6b7a")),
-    yaxis=dict(gridcolor="#eaeded", zeroline=False, tickfont=dict(color="#5f6b7a")),
+    xaxis=dict(showgrid=False, zeroline=False, linecolor="#e4e4e7", tickfont=dict(color="#71717a")),
+    yaxis=dict(gridcolor="#f4f4f5", zeroline=False, tickfont=dict(color="#71717a")),
 )
 
 
@@ -242,21 +242,21 @@ def apply_pending_actions() -> None:
 # STYLING & UI COMPONENTS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Apply authentic AWS Cloudscape Security Console design (full-bleed dark top bar + crisp light workspace)."""
+    """Apply crisp modern SaaS light design (Stripe / Vercel / Linear Light) with true Flexbox HTML top navbar."""
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
         html, body, [class*="css"] {
-            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
             -webkit-font-smoothing: antialiased;
         }
         code, pre, .mono {
-            font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace !important;
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
         }
 
-        /* Remove all stock Streamlit chrome */
+        /* Hide all default Streamlit chrome */
         [data-testid="stSidebar"],
         [data-testid="collapsedControl"],
         [data-testid="stSidebarCollapsedControl"],
@@ -269,372 +269,403 @@ def inject_custom_css() -> None:
             display: none !important;
         }
 
-        /* AWS Cloudscape Light Neutral Canvas */
+        /* Clean Warm-Neutral Off-White Canvas */
         .stApp {
-            background-color: #f2f3f3 !important;
-            color: #000716 !important;
+            background-color: #fafafa !important;
+            color: #18181b !important;
         }
         .block-container {
-            padding-top: 0 !important;
-            padding-bottom: 3rem !important;
+            padding-top: 84px !important;
+            padding-bottom: 3.5rem !important;
             padding-left: 2.2rem !important;
             padding-right: 2.2rem !important;
-            max-width: 1360px !important;
+            max-width: 1320px !important;
         }
 
-        /* Full-Bleed Solid AWS Console Top Bar */
-        .st-key-topnav_bar {
-            background-color: #0f1b2a !important;
-            margin-left: calc(-50vw + 50%) !important;
-            margin-right: calc(-50vw + 50%) !important;
-            padding: 0 calc(50vw - 50% + 2.2rem) !important;
-            border-bottom: 1px solid #232f3e;
-            margin-bottom: 22px;
-            box-shadow: 0 2px 4px rgba(0, 7, 22, 0.12);
-        }
-        .st-key-topnav_bar > div {
-            padding-top: 6px;
-            padding-bottom: 6px;
-        }
-        .st-key-topnav_bar [data-testid="stHorizontalBlock"] {
+        /* TRUE FIXED FULL-WIDTH ENTERPRISE TOP NAVBAR (100% Pure HTML/CSS Flexbox) */
+        .pro-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e4e4e7;
+            z-index: 999999;
+            display: flex;
             align-items: center;
-            gap: 0.25rem;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
-
-        /* Top Bar Brand */
-        .top-brand {
+        .pro-navbar-inner {
+            width: 100%;
+            max-width: 1320px;
+            padding: 0 2.2rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .pro-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            height: 100%;
+        }
+        .pro-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none !important;
+            color: #18181b !important;
+            font-weight: 700;
+            font-size: 0.96rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .pro-brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #4f46e5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(79, 70, 229, 0.30);
+        }
+        .pro-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 100%;
+        }
+        .pro-nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 62px;
+            padding: 0 14px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #52525b !important;
+            text-decoration: none !important;
+            border-bottom: 2px solid transparent;
+            transition: color 0.14s ease, border-color 0.14s ease;
+            white-space: nowrap;
+        }
+        .pro-nav-link:hover {
+            color: #18181b !important;
+        }
+        .pro-nav-link.active {
+            color: #4f46e5 !important;
+            font-weight: 600;
+            border-bottom: 2px solid #4f46e5;
+        }
+        .pro-nav-right {
             display: flex;
             align-items: center;
             gap: 10px;
             white-space: nowrap;
-            padding: 4px 0;
         }
-        .top-brand-badge {
-            background: #ff9900;
-            color: #0f1b2a;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            padding: 2px 6px;
-            border-radius: 3px;
-            text-transform: uppercase;
-        }
-        .top-brand-name {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -0.01em;
-        }
-
-        /* Flat AWS Console Top Nav Links */
-        .st-key-topnav_bar .stButton > button {
-            border-radius: 0 !important;
-            padding: 0.58rem 0.55rem !important;
-            font-size: 0.84rem !important;
-            white-space: nowrap !important;
-            box-shadow: none !important;
-            min-height: 40px !important;
-            background: transparent !important;
-            border: none !important;
-            border-bottom: 2px solid transparent !important;
-            transition: color 0.12s ease, border-color 0.12s ease !important;
-        }
-        .st-key-topnav_bar .stButton > button[kind="tertiary"] {
-            color: #c5ced9 !important;
-            font-weight: 500 !important;
-        }
-        .st-key-topnav_bar .stButton > button[kind="tertiary"]:hover {
-            color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.05) !important;
-        }
-        .st-key-topnav_bar .stButton > button[kind="primary"] {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-bottom: 2px solid #ff9900 !important;
-        }
-        .st-key-topnav_bar .stButton > button[kind="primary"]:hover {
-            background: rgba(255, 255, 255, 0.05) !important;
-        }
-        .st-key-topnav_bar [data-testid="stPopover"] > button {
-            background: #1b2a3d !important;
-            border: 1px solid #35475e !important;
-            color: #e9edf2 !important;
-            border-radius: 4px !important;
-            font-size: 0.80rem !important;
-            font-weight: 500 !important;
-            padding: 0.30rem 0.70rem !important;
-            min-height: 32px !important;
-        }
-        .st-key-topnav_bar [data-testid="stPopover"] > button:hover {
-            background: #253850 !important;
-            border-color: #536b87 !important;
-            color: #ffffff !important;
-        }
-
-        /* Status Indicator on Dark Top Bar */
-        .nav-status {
+        .pro-file-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            white-space: nowrap;
+            background: #f4f4f5;
+            border: 1px solid #e4e4e7;
+            color: #3f3f46;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.76rem;
+            font-family: 'JetBrains Mono', monospace;
         }
-        .nav-status-online { color: #68d391; }
-        .nav-status-offline { color: #fc8181; }
-        .status-dot {
+        .pro-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .pro-status-on {
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+        }
+        .pro-status-off {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+        }
+        .pro-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
             display: inline-block;
         }
 
-        /* Compact, Authentic Console Page Header */
+        /* Clean Page Header */
         .page-hero {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .page-title {
-            font-size: 1.48rem;
+            font-size: 1.55rem;
             font-weight: 700;
-            color: #000716;
+            color: #18181b;
             margin: 0;
             line-height: 1.25;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.025em;
         }
         .page-subtitle {
-            font-size: 0.86rem;
-            color: #5f6b7a;
-            margin-top: 3px;
+            font-size: 0.88rem;
+            color: #71717a;
+            margin-top: 4px;
             margin-bottom: 0;
         }
 
-        /* Unified AWS CloudWatch Horizontal Metric Strip */
+        /* Unified Metric Strip */
         .metric-strip {
             background: #ffffff;
-            border: 1px solid #d5dbdb;
-            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
-            margin-bottom: 18px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            margin-bottom: 20px;
             overflow: hidden;
         }
         .metric-cell {
-            padding: 16px 20px;
-            border-right: 1px solid #eaeded;
+            padding: 18px 22px;
+            border-right: 1px solid #f4f4f5;
         }
         .metric-cell:last-child {
             border-right: none;
         }
         .metric-label {
             font-size: 0.80rem;
-            font-weight: 600;
-            color: #5f6b7a;
+            font-weight: 500;
+            color: #71717a;
             margin-bottom: 6px;
         }
         .metric-value {
-            font-size: 1.85rem;
+            font-size: 1.90rem;
             font-weight: 700;
-            color: #000716;
+            color: #18181b;
             line-height: 1.15;
             font-variant-numeric: tabular-nums;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.03em;
         }
         .metric-sub {
             font-size: 0.77rem;
-            color: #5f6b7a;
-            margin-top: 5px;
+            color: #71717a;
+            margin-top: 6px;
         }
 
         /* Clean Inline Metadata Bar */
         .meta-line {
             font-size: 0.83rem;
-            color: #414d5c;
+            color: #52525b;
             background: #ffffff;
-            border: 1px solid #d5dbdb;
-            border-radius: 6px;
-            padding: 9px 14px;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            padding: 10px 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 14px;
         }
         .meta-item b {
-            color: #000716;
+            color: #18181b;
             font-weight: 600;
         }
         .meta-sep {
-            color: #d5dbdb;
+            color: #e4e4e7;
         }
 
-        /* Clean Cloudscape Panel Card */
+        /* Clean White Cards */
         .sentinel-card {
             background: #ffffff;
-            border: 1px solid #d5dbdb;
-            border-radius: 8px;
-            padding: 16px 20px;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 18px 20px;
             margin-bottom: 14px;
-            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
         .sentinel-card-title {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #000716;
+            font-size: 0.80rem;
+            font-weight: 600;
+            color: #18181b;
             margin-bottom: 8px;
             padding-bottom: 6px;
-            border-bottom: 1px solid #eaeded;
+            border-bottom: 1px solid #f4f4f5;
         }
 
         /* Chart Container */
         .stPlotlyChart {
             background: #ffffff;
-            border: 1px solid #d5dbdb;
-            border-radius: 8px;
-            padding: 14px 16px 6px 16px;
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+            padding: 16px 16px 6px 16px;
             margin-bottom: 16px;
-            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
 
-        /* Subtle Neutral Info Notice */
+        /* Mini Scenario Cards */
+        .mini-info-card {
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
+            padding: 14px 16px;
+            height: 100%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Subtle Neutral Notice */
         .section-banner {
-            background: #f2f8fd;
-            border: 1px solid #0972d3;
-            border-radius: 6px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            font-size: 0.85rem;
-            color: #000716;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 10px;
+            padding: 11px 16px;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+            color: #312e81;
         }
 
-        /* Crisp Severity Labels */
+        /* Severity & Signal Pills */
         .badge-high, .badge-medium, .badge-low {
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.72rem;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.71rem;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
             display: inline-block;
         }
         .badge-high {
-            background: #fdf3f1;
-            color: #d91515;
-            border: 1px solid #f5b5ad;
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
         }
         .badge-medium {
-            background: #fef6e7;
-            color: #8d6605;
-            border: 1px solid #f5d38c;
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
         }
         .badge-low {
-            background: #f2fcf3;
-            color: #037f0c;
-            border: 1px solid #a6e3ab;
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
         }
         .signal-pill {
             display: inline-block;
-            background: #f2f3f3;
-            border: 1px solid #d5dbdb;
-            color: #000716;
-            border-radius: 4px;
-            padding: 2px 7px;
+            background: #f4f4f5;
+            border: 1px solid #e4e4e7;
+            color: #3f3f46;
+            border-radius: 6px;
+            padding: 2px 8px;
             font-size: 0.74rem;
             margin: 2px 4px 2px 0;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Native Streamlit Widgets Restyled to AWS Cloudscape */
+        /* Native Streamlit Containers, Inputs, Tables & Expanders */
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: #ffffff;
-            border: 1px solid #d5dbdb !important;
-            border-radius: 8px !important;
-            box-shadow: 0 1px 1px rgba(0, 28, 36, 0.06);
+            border: 1px solid #e4e4e7 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
         [data-testid="stDataFrame"] {
-            border: 1px solid #d5dbdb;
-            border-radius: 8px;
+            border: 1px solid #e4e4e7;
+            border-radius: 10px;
             overflow: hidden;
             background: #ffffff;
         }
         [data-testid="stExpander"] {
             background: #ffffff;
-            border: 1px solid #d5dbdb !important;
-            border-radius: 8px !important;
+            border: 1px solid #e4e4e7 !important;
+            border-radius: 10px !important;
         }
         [data-testid="stFileUploaderDropzone"] {
             background: #fafafa !important;
-            border: 1px dashed #879596 !important;
-            border-radius: 6px !important;
+            border: 1.5px dashed #d4d4d8 !important;
+            border-radius: 10px !important;
         }
         .stSelectbox > div > div, .stMultiSelect > div > div, .stTextInput > div > div {
             background-color: #ffffff !important;
-            border-color: #7d8998 !important;
-            border-radius: 6px !important;
-            color: #000716 !important;
+            border-color: #d4d4d8 !important;
+            border-radius: 8px !important;
+            color: #18181b !important;
         }
 
-        /* Authentic AWS Cloudscape Action Buttons */
+        /* Refined Indigo & Crisp White Buttons (Stripe / Vercel aesthetic) */
         .stButton > button[kind="primary"] {
-            background: #0972d3 !important;
-            border: 1px solid #0972d3 !important;
+            background: #4f46e5 !important;
+            border: 1px solid #4f46e5 !important;
             color: #ffffff !important;
-            font-weight: 700 !important;
+            font-weight: 600 !important;
             font-size: 0.84rem !important;
-            border-radius: 20px !important;
-            padding: 0.44rem 1.15rem !important;
+            border-radius: 8px !important;
+            padding: 0.46rem 1.05rem !important;
+            box-shadow: 0 1px 2px rgba(79, 70, 229, 0.20);
             transition: background 0.14s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background: #033160 !important;
-            border-color: #033160 !important;
+            background: #4338ca !important;
+            border-color: #4338ca !important;
         }
         .stButton > button[kind="secondary"] {
             background: #ffffff !important;
-            border: 1px solid #0972d3 !important;
-            color: #0972d3 !important;
-            font-weight: 700 !important;
+            border: 1px solid #d4d4d8 !important;
+            color: #18181b !important;
+            font-weight: 500 !important;
             font-size: 0.84rem !important;
-            border-radius: 20px !important;
-            padding: 0.44rem 1.15rem !important;
-            transition: background 0.14s ease !important;
+            border-radius: 8px !important;
+            padding: 0.46rem 1.05rem !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.14s ease, background 0.14s ease !important;
         }
         .stButton > button[kind="secondary"]:hover {
-            background: #f2f8fd !important;
-            color: #033160 !important;
-            border-color: #033160 !important;
+            background: #f4f4f5 !important;
+            border-color: #a1a1aa !important;
         }
         .stDownloadButton > button {
             background: #ffffff !important;
-            border: 1px solid #5f6b7a !important;
-            color: #000716 !important;
-            border-radius: 20px !important;
-            font-weight: 700 !important;
+            border: 1px solid #d4d4d8 !important;
+            color: #18181b !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
             font-size: 0.83rem !important;
         }
         .stDownloadButton > button:hover {
-            background: #f2f3f3 !important;
-            border-color: #000716 !important;
+            border-color: #4f46e5 !important;
+            color: #4f46e5 !important;
+            background: #eef2ff !important;
         }
 
-        /* Clean Corporate Footer */
+        /* Clean Subtle Footer */
         .app-footer {
-            margin-top: 36px;
-            padding-top: 14px;
-            border-top: 1px solid #d5dbdb;
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #e4e4e7;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.76rem;
-            color: #5f6b7a;
+            font-size: 0.77rem;
+            color: #71717a;
         }
 
         h3, h4, h5 {
-            color: #000716 !important;
-            font-weight: 700 !important;
+            color: #18181b !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.015em;
         }
         hr {
-            border-color: #d5dbdb !important;
-            margin: 1.2rem 0 !important;
+            border-color: #e4e4e7 !important;
+            margin: 1.3rem 0 !important;
         }
         </style>
         """,
@@ -675,7 +706,7 @@ def render_kpi_card(
     title: str,
     value: str,
     subtitle: str = "",
-    accent: str = "#0972d3",
+    accent: str = "#4f46e5",
     icon: str = "",
 ) -> None:
     st.markdown(
@@ -1072,13 +1103,13 @@ def page_overview(api_url: str) -> None:
                 "Detected anomalies",
                 f"{summary['anomalies_detected']}",
                 f"{summary['normal_windows']:,} normal windows",
-                "#d91515" if summary["anomalies_detected"] > 0 else "#037f0c",
+                "#e11d48" if summary["anomalies_detected"] > 0 else "#0d9488",
             ),
             (
                 "High-risk alerts",
                 f"{summary['high_risk_alerts']}",
                 f"Medium: {summary['medium_risk_alerts']} · Low: {summary['low_risk_alerts']}",
-                "#d91515" if summary["high_risk_alerts"] > 0 else "#037f0c",
+                "#e11d48" if summary["high_risk_alerts"] > 0 else "#0d9488",
             ),
         ]
     )
@@ -1099,7 +1130,7 @@ def page_overview(api_url: str) -> None:
             values="Count",
             hole=0.62,
             color="Status",
-            color_discrete_map={"Normal Windows": "#0972d3", "Anomalous Windows": "#d91515"},
+            color_discrete_map={"Normal Windows": "#4f46e5", "Anomalous Windows": "#e11d48"},
             title="Normal vs. Anomalous Windows",
         )
         fig_pie.update_traces(textinfo="percent", textfont_size=12)
@@ -1124,7 +1155,7 @@ def page_overview(api_url: str) -> None:
             x="window_start",
             y="events",
             color="Status",
-            color_discrete_map={"Normal": "#0972d3", "Anomalous": "#d91515"},
+            color_discrete_map={"Normal": "#4f46e5", "Anomalous": "#e11d48"},
             title="Activity Timeline (15-Minute Windows)",
             labels={"window_start": "Window Start (UTC)", "events": "CloudTrail Events"},
         )
@@ -1138,7 +1169,7 @@ def page_overview(api_url: str) -> None:
             x="risk_score",
             nbins=25,
             color="Status",
-            color_discrete_map={"Normal": "#0972d3", "Anomalous": "#d91515"},
+            color_discrete_map={"Normal": "#4f46e5", "Anomalous": "#e11d48"},
             title="Risk Score Distribution",
             labels={"risk_score": "Risk Score (0-100)", "count": "Window Count"},
         )
@@ -1169,7 +1200,7 @@ def page_overview(api_url: str) -> None:
             x="identity",
             y="max_risk",
             color="anomalies",
-            color_continuous_scale=["#0972d3", "#ec7211", "#d91515"],
+            color_continuous_scale=["#4f46e5", "#d97706", "#e11d48"],
             title="Peak Risk Score by Identity",
             labels={"identity": "Identity", "max_risk": "Peak Risk Score", "anomalies": "Alert Count"},
         )
@@ -1212,7 +1243,7 @@ def page_analyze(api_url: str) -> None:
                 "Schema validation",
                 "PASSED" if val["is_valid"] else "FAILED",
                 f"{val['valid_records']:,} / {val['total_records']:,} valid records",
-                "#037f0c" if val["is_valid"] else "#d91515",
+                "#0d9488" if val["is_valid"] else "#e11d48",
             ),
             (
                 "Analyzed windows",
@@ -1224,7 +1255,7 @@ def page_analyze(api_url: str) -> None:
                 "Anomalies detected",
                 f"{summary['anomalies_detected']}",
                 f"Model: {result['method_label']}",
-                "#d91515" if summary["anomalies_detected"] else "#037f0c",
+                "#e11d48" if summary["anomalies_detected"] else "#0d9488",
             ),
             (
                 "High / Medium alerts",
@@ -1352,9 +1383,9 @@ def page_alerts() -> None:
     render_metric_strip(
         [
             ("Total alerts", f"{len(alerts)}", f"File: {result.get('filename', 'uploaded.json')}", "#000716"),
-            ("High severity", f"{high_cnt}", "Immediate investigation", "#d91515" if high_cnt else "#037f0c"),
+            ("High severity", f"{high_cnt}", "Immediate investigation", "#e11d48" if high_cnt else "#0d9488"),
             ("Medium severity", f"{med_cnt}", "Review recommended", "#8d6605" if med_cnt else "#5f6b7a"),
-            ("Low severity", f"{low_cnt}", f"Model: {result['method_label']}", "#037f0c"),
+            ("Low severity", f"{low_cnt}", f"Model: {result['method_label']}", "#0d9488"),
         ]
     )
 
@@ -1499,9 +1530,9 @@ def page_alerts() -> None:
             y="eventName",
             color="category",
             color_discrete_map={
-                "Error / Denied": "#d91515",
-                "Write / Auth": "#ec7211",
-                "Read-Only": "#0972d3",
+                "Error / Denied": "#e11d48",
+                "Write / Auth": "#d97706",
+                "Read-Only": "#4f46e5",
             },
             hover_data=["eventSource", "sourceIPAddress", "awsRegion", "errorCode"],
             title=f"Event Timeline for {selected_alert['identity']} ({selected_alert['window_start']})",
@@ -1558,9 +1589,9 @@ def page_model_comparison(api_url: str) -> None:
     # Unified metric strip for the 3 models
     strip_items = []
     for key, color in [
-        ("heuristic_rules", "#0972d3"),
-        ("isolation_forest", "#ec7211"),
-        ("random_forest", "#037f0c"),
+        ("heuristic_rules", "#4f46e5"),
+        ("isolation_forest", "#d97706"),
+        ("random_forest", "#0d9488"),
     ]:
         m = models[key]
         dd = m["detection_delay"]
@@ -1609,7 +1640,7 @@ def page_model_comparison(api_url: str) -> None:
         y="Score",
         color="Model",
         barmode="group",
-        color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
+        color_discrete_sequence=["#4f46e5", "#d97706", "#0d9488"],
         title="Classification Metrics Comparison (Test Split)",
         range_y=[0, 1.08],
     )
@@ -1661,7 +1692,7 @@ def page_model_comparison(api_url: str) -> None:
             color="Model",
             barmode="group",
             text="Detected",
-            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
+            color_discrete_sequence=["#4f46e5", "#d97706", "#0d9488"],
             title="Scenario Recall (Incident-Level)",
             range_y=[0, 1.18],
         )
@@ -1687,7 +1718,7 @@ def page_model_comparison(api_url: str) -> None:
             y="FPR",
             color="Model",
             barmode="group",
-            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
+            color_discrete_sequence=["#4f46e5", "#d97706", "#0d9488"],
             title="False Positive Rate per Identity (Benign Test Windows)",
         )
         fig_fpr.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1717,7 +1748,7 @@ def page_model_comparison(api_url: str) -> None:
             y="Delay (min)",
             color="Model",
             points="all",
-            color_discrete_sequence=["#0972d3", "#ec7211", "#037f0c"],
+            color_discrete_sequence=["#4f46e5", "#d97706", "#0d9488"],
             title="Detection Delay Distribution (Detected Incidents Only)",
         )
         fig_delay.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1820,89 +1851,72 @@ def page_about() -> None:
 # ---------------------------------------------------------------------------
 # TOP NAVIGATION BAR & MAIN APP ENTRYPOINT
 # ---------------------------------------------------------------------------
-def render_top_navbar() -> tuple[str, str]:
-    """Render clean horizontal top navigation bar (no sidebar)."""
+def render_top_navbar() -> tuple[str, str, bool]:
+    """Render a true, fixed, pixel-perfect Flexbox HTML top navigation bar."""
     current_page = st.session_state.get("nav_page", "Overview")
     if current_page not in PAGES:
         current_page = "Overview"
 
     api_url = st.session_state.get("api_url", DEFAULT_API_URL)
     online, health_info = api_health(api_url)
+    active = st.session_state.get("analysis_result")
 
-    with st.container(key="topnav_bar"):
-        cols = st.columns([2.25, 0.90, 1.15, 1.25, 1.45, 0.72, 1.15, 0.98], vertical_alignment="center")
+    nav_links_html = "".join(
+        f'<a class="pro-nav-link {"active" if p == current_page else ""}" '
+        f'href="?page={PAGE_SLUGS[p]}" target="_self">{html.escape(p)}</a>'
+        for p in PAGES
+    )
 
-        with cols[0]:
-            st.markdown(
-                """
-                <div class="top-brand">
-                    <span class="top-brand-badge">IAM</span>
-                    <span class="top-brand-name">CloudTrail Sentinel</span>
+    file_pill_html = ""
+    if active:
+        fname = html.escape(str(active.get("filename", "uploaded.json")))
+        file_pill_html = f'<span class="pro-file-pill">{fname}</span>'
+
+    if online:
+        status_html = (
+            '<span class="pro-status pro-status-on">'
+            '<span class="pro-dot" style="background:#0d9488;"></span>API Online'
+            "</span>"
+        )
+    else:
+        status_html = (
+            '<span class="pro-status pro-status-off">'
+            '<span class="pro-dot" style="background:#e11d48;"></span>API Offline'
+            "</span>"
+        )
+
+    st.markdown(
+        f"""
+        <header class="pro-navbar">
+            <div class="pro-navbar-inner">
+                <div class="pro-nav-left">
+                    <a class="pro-brand" href="?page=overview" target="_self">
+                        <span class="pro-brand-mark">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <span>CloudTrail Sentinel</span>
+                    </a>
+                    <nav class="pro-nav-links">{nav_links_html}</nav>
                 </div>
-                """,
-                unsafe_allow_html=True,
-            )
+                <div class="pro-nav-right">
+                    {file_pill_html}
+                    {status_html}
+                </div>
+            </div>
+        </header>
+        """,
+        unsafe_allow_html=True,
+    )
 
-        for idx, page_name in enumerate(PAGES, start=1):
-            with cols[idx]:
-                is_active = current_page == page_name
-                if st.button(
-                    page_name,
-                    type="primary" if is_active else "tertiary",
-                    width="stretch",
-                    key=f"topnav_btn_{PAGE_SLUGS[page_name]}",
-                ):
-                    if not is_active:
-                        st.session_state["nav_page"] = page_name
-                        save_persisted_state()
-                        st.rerun()
+    if not online:
+        st.error("FastAPI backend is offline. Update the URL in API Connection Settings below or start `python -m uvicorn api.main:app --port 8000`.")
+    elif not health_info.get("models_ready", False):
+        st.warning("Trained models are not loaded yet. Run `python -m src.train_models`.")
 
-        with cols[6]:
-            if online:
-                st.markdown(
-                    '<div style="text-align:right;">'
-                    '<span class="nav-status nav-status-online">'
-                    '<span class="status-dot" style="background:#059669;"></span>API Online'
-                    "</span></div>",
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.markdown(
-                    '<div style="text-align:right;">'
-                    '<span class="nav-status nav-status-offline">'
-                    '<span class="status-dot" style="background:#dc2626;"></span>API Offline'
-                    "</span></div>",
-                    unsafe_allow_html=True,
-                )
-
-        with cols[7]:
-            with st.popover("Settings", width="stretch"):
-                st.markdown("**Backend Connection**")
-                st.text_input(
-                    "FastAPI Backend URL",
-                    key="api_url",
-                    on_change=save_persisted_state,
-                )
-                if not online:
-                    st.caption("Start backend: `python -m uvicorn api.main:app --port 8000`")
-                elif not health_info.get("models_ready", False):
-                    st.warning("Trained models not loaded yet.")
-
-                active = st.session_state.get("analysis_result")
-                if active:
-                    st.markdown("---")
-                    st.markdown("**Active Analysis**")
-                    st.caption(
-                        f"File: `{active.get('filename', 'uploaded.json')}`  \n"
-                        f"Model: **{active['method_label']}**  \n"
-                        f"Alerts: **{active['summary']['anomalies_detected']}**"
-                    )
-                    if st.button("Switch File or Model", type="secondary", width="stretch", key="topnav_switch_btn"):
-                        st.session_state["_pending_page"] = "Overview"
-                        st.session_state["_pending_overview_mode"] = "choose"
-                        st.rerun()
-
-    return st.session_state.get("nav_page", "Overview"), st.session_state.get("api_url", DEFAULT_API_URL)
+    return current_page, st.session_state.get("api_url", DEFAULT_API_URL), online
 
 
 def main() -> None:
@@ -1916,7 +1930,7 @@ def main() -> None:
     init_persisted_state()
     apply_pending_actions()
 
-    page, api_url = render_top_navbar()
+    page, api_url, online = render_top_navbar()
 
     if page == "Overview":
         page_overview(api_url)
@@ -1938,6 +1952,8 @@ def main() -> None:
         """,
         unsafe_allow_html=True,
     )
+    with st.expander("API Connection Settings", expanded=not online):
+        st.text_input("FastAPI Backend URL", key="api_url", on_change=save_persisted_state)
 
 
 if __name__ == "__main__":
