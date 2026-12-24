@@ -91,28 +91,28 @@ SAMPLE_SHORT = {
 }
 
 PLOTLY_LAYOUT_DEFAULTS = dict(
-    paper_bgcolor="rgba(0, 0, 0, 0)",
-    plot_bgcolor="rgba(0, 0, 0, 0)",
-    font=dict(family="Inter, system-ui, -apple-system, sans-serif", color="#9ca3af", size=12),
-    title_font=dict(family="Inter, system-ui, -apple-system, sans-serif", color="#f9fafb", size=14),
+    paper_bgcolor="rgba(255, 255, 255, 0)",
+    plot_bgcolor="rgba(255, 255, 255, 0)",
+    font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#475569", size=12),
+    title_font=dict(family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", color="#0f172a", size=14),
     title_x=0.01,
-    margin=dict(l=16, r=16, t=60, b=28),
+    margin=dict(l=16, r=16, t=58, b=28),
     legend=dict(
         orientation="h",
         yanchor="bottom",
         y=1.02,
         xanchor="right",
         x=1,
-        bgcolor="rgba(0, 0, 0, 0)",
-        font=dict(size=11, color="#d1d5db"),
+        bgcolor="rgba(255, 255, 255, 0)",
+        font=dict(size=11, color="#334155"),
     ),
     hoverlabel=dict(
-        bgcolor="#111827",
-        bordercolor="#374151",
-        font=dict(family="Inter, system-ui, sans-serif", size=12, color="#f9fafb"),
+        bgcolor="#ffffff",
+        bordercolor="#cbd5e1",
+        font=dict(family="Inter, sans-serif", size=12, color="#0f172a"),
     ),
-    xaxis=dict(showgrid=False, zeroline=False, linecolor="rgba(255,255,255,0.08)"),
-    yaxis=dict(gridcolor="rgba(255, 255, 255, 0.06)", zeroline=False),
+    xaxis=dict(showgrid=False, zeroline=False, linecolor="#e2e8f0", tickfont=dict(color="#475569")),
+    yaxis=dict(gridcolor="#f1f5f9", zeroline=False, tickfont=dict(color="#475569")),
 )
 
 
@@ -242,16 +242,16 @@ def apply_pending_actions() -> None:
 # STYLING & UI COMPONENTS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Apply clean, restrained enterprise security platform styling (Datadog / Wiz / Linear aesthetic)."""
+    """Apply clean, airy, light-mode corporate SaaS design (Stripe / AWS Console / Linear Light)."""
     st.markdown(
         """
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-        @keyframes pulseLive {
-            0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-            70%  { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.00); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.00); }
+        @keyframes pulseLiveLight {
+            0%   { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.50); }
+            70%  { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.00); }
+            100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.00); }
         }
 
         html, body, [class*="css"] {
@@ -262,54 +262,54 @@ def inject_custom_css() -> None:
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
         }
 
-        /* Hide stock Streamlit chrome so it looks like a real enterprise web app */
+        /* Hide stock Streamlit chrome */
         #MainMenu, footer, [data-testid="stDeployButton"], [data-testid="stDecoration"] {
             display: none !important;
         }
         [data-testid="stHeader"] {
-            background: rgba(9, 13, 22, 0.85) !important;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid #1e293b;
-            height: 3.1rem;
+            background: rgba(248, 250, 252, 0.90) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            height: 3.0rem;
         }
 
-        /* Calm, Authoritative Enterprise Dark Slate Canvas */
+        /* Clean Light Cool-Gray Page Canvas */
         .stApp {
-            background-color: #090d16;
-            color: #e5e7eb;
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
         }
         .block-container {
             padding-top: 2.0rem !important;
             padding-bottom: 3.5rem !important;
             padding-left: 2.4rem !important;
             padding-right: 2.4rem !important;
-            max-width: 1420px;
+            max-width: 1400px;
         }
 
-        /* Minimalist Scrollbars */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
-        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        /* Clean Light Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Professional Enterprise Sidebar */
+        /* Pure White Corporate Sidebar */
         [data-testid="stSidebar"] {
-            background-color: #0d1320 !important;
-            border-right: 1px solid #1e293b !important;
+            background-color: #ffffff !important;
+            border-right: 1px solid #e2e8f0 !important;
         }
         [data-testid="stSidebar"] > div:first-child {
-            padding-top: 1.25rem;
+            padding-top: 1.2rem;
         }
         .nav-section-label {
-            font-size: 0.68rem;
+            font-size: 0.69rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.09em;
-            color: #6b7280;
-            margin: 14px 4px 8px 4px;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin: 16px 6px 8px 6px;
         }
         [data-testid="stSidebar"] .stRadio > div {
-            gap: 2px;
+            gap: 3px;
         }
         [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label > div:first-child {
             display: none !important;
@@ -322,19 +322,23 @@ def inject_custom_css() -> None:
             width: 100%;
             font-size: 0.875rem !important;
             font-weight: 500;
-            color: #9ca3af !important;
+            color: #475569 !important;
             transition: background 0.14s ease, color 0.14s ease;
             cursor: pointer;
         }
         [data-testid="stSidebar"] .stRadio label:hover {
-            background: rgba(255, 255, 255, 0.04);
-            color: #f3f4f6 !important;
+            background: #f1f5f9;
+            color: #0f172a !important;
         }
         [data-testid="stSidebar"] .stRadio label:has(input:checked) {
-            background: rgba(59, 130, 246, 0.13) !important;
-            border: 1px solid rgba(59, 130, 246, 0.28) !important;
-            color: #ffffff !important;
+            background: #eff6ff !important;
+            border: 1px solid #bfdbfe !important;
+            color: #1d4ed8 !important;
             font-weight: 600;
+        }
+        [data-testid="stSidebar"] .stRadio label:has(input:checked) p {
+            color: #1d4ed8 !important;
+            font-weight: 600 !important;
         }
 
         /* Clean Vector Logo Lockup */
@@ -342,32 +346,31 @@ def inject_custom_css() -> None:
             display: flex;
             align-items: center;
             gap: 11px;
-            padding: 6px 4px 16px 4px;
-            border-bottom: 1px solid #1e293b;
+            padding: 4px 4px 16px 4px;
+            border-bottom: 1px solid #e2e8f0;
             margin-bottom: 10px;
         }
         .brand-mark {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 9px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            border: 1px solid rgba(96, 165, 250, 0.45);
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
         }
         .sidebar-brand-title {
             font-size: 0.98rem;
             font-weight: 700;
             letter-spacing: -0.02em;
-            color: #f9fafb;
+            color: #0f172a;
             line-height: 1.2;
         }
         .sidebar-brand-sub {
             font-size: 0.72rem;
-            color: #6b7280;
+            color: #64748b;
             margin-top: 2px;
         }
 
@@ -379,63 +382,63 @@ def inject_custom_css() -> None:
             padding: 8px 12px;
             border-radius: 8px;
             font-size: 0.78rem;
-            font-weight: 500;
+            font-weight: 600;
             width: 100%;
         }
         .status-online {
-            background: rgba(16, 185, 129, 0.08);
-            color: #a7f3d0;
-            border: 1px solid rgba(16, 185, 129, 0.24);
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
         }
         .status-online .status-dot {
-            animation: pulseLive 2.4s infinite;
+            animation: pulseLiveLight 2.4s infinite;
         }
         .status-offline {
-            background: rgba(239, 68, 68, 0.10);
-            color: #fecaca;
-            border: 1px solid rgba(239, 68, 68, 0.28);
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
         }
         .status-dot {
-            width: 7px;
-            height: 7px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             display: inline-block;
             flex-shrink: 0;
         }
 
-        /* Clean Executive Page Header (Linear / Stripe style — zero bulky box) */
+        /* Clean Light Page Header */
         .page-hero {
             padding: 0 0 18px 0;
             margin-bottom: 22px;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #e2e8f0;
         }
         .page-eyebrow {
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #60a5fa;
-            margin-bottom: 6px;
+            color: #2563eb;
+            margin-bottom: 5px;
         }
         .page-title {
-            font-size: 1.72rem;
+            font-size: 1.75rem;
             font-weight: 700;
             letter-spacing: -0.025em;
-            color: #f9fafb;
+            color: #0f172a;
             margin: 0;
             line-height: 1.2;
         }
         .page-subtitle {
-            font-size: 0.88rem;
-            color: #9ca3af;
+            font-size: 0.89rem;
+            color: #64748b;
             margin-top: 6px;
             margin-bottom: 0;
         }
 
         /* Active Context Strip */
         .context-bar {
-            background: #111827;
-            border: 1px solid #1f2937;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 10px 14px;
             margin-bottom: 18px;
@@ -443,37 +446,40 @@ def inject_custom_css() -> None:
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .ctx-chip {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: #0b101b;
-            border: 1px solid #1f2937;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 6px;
             padding: 4px 10px;
             font-size: 0.79rem;
-            color: #f3f4f6;
+            color: #0f172a;
         }
         .ctx-chip-label {
-            color: #6b7280;
+            color: #64748b;
             font-size: 0.69rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
 
-        /* Crisp Enterprise Metric & Info Cards */
+        /* Crisp Pure White Metric & Info Cards */
         .sentinel-card {
-            background: #111827;
-            border: 1px solid #1f2937;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 18px 20px;
             margin-bottom: 14px;
-            transition: border-color 0.16s ease;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
         }
         .sentinel-card:hover {
-            border-color: #374151;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
         }
         .kpi-top {
             display: flex;
@@ -486,7 +492,7 @@ def inject_custom_css() -> None:
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #9ca3af;
+            color: #64748b;
         }
         .kpi-dot {
             width: 8px;
@@ -495,56 +501,59 @@ def inject_custom_css() -> None:
             display: inline-block;
         }
         .sentinel-card-value {
-            font-size: 1.95rem;
+            font-size: 1.98rem;
             font-weight: 700;
-            color: #f9fafb;
+            color: #0f172a;
             line-height: 1.15;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.025em;
         }
         .sentinel-card-sub {
-            font-size: 0.78rem;
-            color: #6b7280;
+            font-size: 0.79rem;
+            color: #64748b;
             margin-top: 6px;
         }
 
-        /* Crisp Chart Cards */
+        /* Crisp White Chart Cards */
         .stPlotlyChart {
-            background: #111827;
-            border: 1px solid #1f2937;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 14px 14px 4px 14px;
             margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
 
         /* Mini Scenario Cards */
         .mini-info-card {
-            background: #111827;
-            border: 1px solid #1f2937;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 14px 16px;
             height: 100%;
-            transition: border-color 0.15s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .mini-info-card:hover {
-            border-color: #374151;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
         }
 
         /* Clean Info Callout */
         .section-banner {
-            background: rgba(59, 130, 246, 0.08);
-            border: 1px solid rgba(59, 130, 246, 0.22);
-            border-left: 3px solid #3b82f6;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 3px solid #2563eb;
             padding: 12px 16px;
             border-radius: 8px;
             margin-bottom: 18px;
-            font-size: 0.86rem;
-            color: #d1d5db;
+            font-size: 0.87rem;
+            color: #1e3a8a;
         }
 
-        /* Severity & Signal Pills */
+        /* Semantic Severity & Signal Badges */
         .badge-high, .badge-medium, .badge-low {
-            padding: 2px 9px;
+            padding: 2px 10px;
             border-radius: 999px;
             font-weight: 600;
             font-size: 0.71rem;
@@ -553,25 +562,25 @@ def inject_custom_css() -> None:
             display: inline-block;
         }
         .badge-high {
-            background: rgba(239, 68, 68, 0.14);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
         }
         .badge-medium {
-            background: rgba(245, 158, 11, 0.14);
-            color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
         }
         .badge-low {
-            background: rgba(16, 185, 129, 0.14);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
         }
         .signal-pill {
             display: inline-block;
-            background: #1f2937;
-            border: 1px solid #374151;
-            color: #93c5fd;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #1e40af;
             border-radius: 6px;
             padding: 2px 8px;
             font-size: 0.74rem;
@@ -581,8 +590,8 @@ def inject_custom_css() -> None:
 
         /* Sidebar Active Analysis Box */
         .sidebar-session-box {
-            background: #111827;
-            border: 1px solid #1f2937;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 12px 13px;
             margin-top: 10px;
@@ -595,13 +604,13 @@ def inject_custom_css() -> None:
             align-items: center;
             padding: 4px 0;
             gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid #e2e8f0;
         }
         .sidebar-session-row:last-child { border-bottom: none; }
-        .sidebar-session-label { color: #6b7280; font-size: 0.74rem; }
+        .sidebar-session-label { color: #64748b; font-size: 0.74rem; }
         .sidebar-session-val {
-            color: #f3f4f6;
-            font-weight: 500;
+            color: #0f172a;
+            font-weight: 600;
             text-align: right;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -610,88 +619,92 @@ def inject_custom_css() -> None:
         .sidebar-footer {
             margin-top: 18px;
             padding-top: 12px;
-            border-top: 1px solid #1e293b;
+            border-top: 1px solid #e2e8f0;
             font-size: 0.72rem;
-            color: #6b7280;
+            color: #64748b;
             line-height: 1.5;
         }
 
         /* Native Streamlit Containers, Inputs, Tables & Expanders */
         [data-testid="stVerticalBlockBorderWrapper"] {
-            background: #111827;
-            border: 1px solid #1f2937 !important;
+            background: #ffffff;
+            border: 1px solid #e2e8f0 !important;
             border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         }
         [data-testid="stDataFrame"] {
-            border: 1px solid #1f2937;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
             overflow: hidden;
+            background: #ffffff;
         }
         [data-testid="stExpander"] {
-            background: #111827;
-            border: 1px solid #1f2937 !important;
+            background: #ffffff;
+            border: 1px solid #e2e8f0 !important;
             border-radius: 10px !important;
         }
         [data-testid="stFileUploaderDropzone"] {
-            background: #0d1320 !important;
-            border: 1px dashed #374151 !important;
+            background: #f8fafc !important;
+            border: 1.5px dashed #cbd5e1 !important;
             border-radius: 10px !important;
         }
         .stSelectbox > div > div, .stMultiSelect > div > div, .stTextInput > div > div {
-            background-color: #0d1320 !important;
-            border-color: #1f2937 !important;
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
             border-radius: 8px !important;
+            color: #0f172a !important;
         }
 
-        /* Clean Enterprise Buttons */
+        /* Clean Corporate Buttons */
         .stButton > button[kind="primary"] {
             background: #2563eb !important;
-            border: 1px solid #3b82f6 !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
             font-weight: 600 !important;
             font-size: 0.86rem !important;
             border-radius: 8px !important;
             padding: 0.50rem 1.0rem !important;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
             transition: background 0.15s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
             background: #1d4ed8 !important;
         }
         .stButton > button[kind="secondary"] {
-            background: #111827 !important;
-            border: 1px solid #374151 !important;
-            color: #e5e7eb !important;
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #1e293b !important;
             font-weight: 500 !important;
             font-size: 0.86rem !important;
             border-radius: 8px !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
             transition: border-color 0.15s ease, background 0.15s ease !important;
         }
         .stButton > button[kind="secondary"]:hover {
-            border-color: #60a5fa !important;
-            background: #1f2937 !important;
-            color: #ffffff !important;
+            border-color: #2563eb !important;
+            background: #f8fafc !important;
+            color: #1d4ed8 !important;
         }
         .stDownloadButton > button {
-            background: #111827 !important;
-            border: 1px solid #374151 !important;
-            color: #e5e7eb !important;
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #1e293b !important;
             border-radius: 8px !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             font-size: 0.85rem !important;
         }
         .stDownloadButton > button:hover {
-            border-color: #3b82f6 !important;
-            background: #1f2937 !important;
-            color: #ffffff !important;
+            border-color: #2563eb !important;
+            background: #eff6ff !important;
+            color: #1d4ed8 !important;
         }
         h3, h4, h5 {
-            color: #f3f4f6 !important;
+            color: #0f172a !important;
             font-weight: 600 !important;
             letter-spacing: -0.015em;
         }
         hr {
-            border-color: #1e293b !important;
+            border-color: #e2e8f0 !important;
             margin: 1.4rem 0 !important;
         }
         </style>
@@ -912,7 +925,7 @@ def render_analysis_chooser(api_url: str, *, key_prefix: str, allow_back_to_resu
                 if selected_sample in SAMPLE_SHORT:
                     s_name, s_desc, s_color = SAMPLE_SHORT[selected_sample]
                     st.markdown(
-                        f'<div style="font-size:0.80rem;color:#94a3b8;margin-top:-6px;">'
+                        f'<div style="font-size:0.80rem;color:#64748b;margin-top:-6px;">'
                         f'<span style="color:{s_color};font-weight:700;">● {html.escape(s_name)}</span>: '
                         f'{html.escape(s_desc)}</div>',
                         unsafe_allow_html=True,
@@ -935,7 +948,7 @@ def render_analysis_chooser(api_url: str, *, key_prefix: str, allow_back_to_resu
             m_info = METHOD_META.get(selected_method)
             if m_info:
                 st.markdown(
-                    f'<div style="font-size:0.80rem;color:#94a3b8;margin-top:-6px;">'
+                    f'<div style="font-size:0.80rem;color:#64748b;margin-top:-6px;">'
                     f'<span style="color:{m_info["accent"]};font-weight:700;">{html.escape(m_info["tag"])}</span>: '
                     f'{html.escape(m_info["desc"])}</div>',
                     unsafe_allow_html=True,
@@ -1056,9 +1069,9 @@ def page_overview(api_url: str) -> None:
                 st.markdown(
                     f"""
                     <div class="mini-info-card" style="border-top: 2px solid {color};">
-                        <div style="font-weight:600;color:#f9fafb;font-size:0.88rem;">{html.escape(title)}</div>
-                        <div class="mono" style="font-size:0.72rem;color:#60a5fa;margin:4px 0 6px 0;">{html.escape(fname)}</div>
-                        <div style="font-size:0.80rem;color:#9ca3af;line-height:1.45;">{html.escape(desc)}</div>
+                        <div style="font-weight:600;color:#0f172a;font-size:0.88rem;">{html.escape(title)}</div>
+                        <div class="mono" style="font-size:0.72rem;color:#2563eb;margin:4px 0 6px 0;">{html.escape(fname)}</div>
+                        <div style="font-size:0.80rem;color:#64748b;line-height:1.45;">{html.escape(desc)}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -1113,7 +1126,7 @@ def page_overview(api_url: str) -> None:
             "Analyzed Events",
             f"{summary['total_events']:,}",
             f"{summary['total_windows']:,} fifteen-min windows",
-            accent="#38bdf8",
+            accent="#2563eb",
             icon="📡",
         )
     with k2:
@@ -1159,16 +1172,16 @@ def page_overview(api_url: str) -> None:
             values="Count",
             hole=0.62,
             color="Status",
-            color_discrete_map={"Normal Windows": "#38bdf8", "Anomalous Windows": "#f43f5e"},
+            color_discrete_map={"Normal Windows": "#2563eb", "Anomalous Windows": "#f43f5e"},
             title="Normal vs. Anomalous Windows",
         )
         fig_pie.update_traces(textinfo="percent", textfont_size=12)
         fig_pie.add_annotation(
-            text=f"<b>{summary['total_windows']}</b><br><span style='font-size:11px;color:#94a3b8;'>Windows</span>",
+            text=f"<b>{summary['total_windows']}</b><br><span style='font-size:11px;color:#64748b;'>Windows</span>",
             x=0.5,
             y=0.5,
             showarrow=False,
-            font=dict(size=18, color="#f8fafc"),
+            font=dict(size=18, color="#0f172a"),
         )
         fig_pie.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
         st.plotly_chart(fig_pie, width="stretch")
@@ -1184,7 +1197,7 @@ def page_overview(api_url: str) -> None:
             x="window_start",
             y="events",
             color="Status",
-            color_discrete_map={"Normal": "#38bdf8", "Anomalous": "#f43f5e"},
+            color_discrete_map={"Normal": "#2563eb", "Anomalous": "#f43f5e"},
             title="Activity Timeline (15-Minute Windows)",
             labels={"window_start": "Window Start (UTC)", "events": "CloudTrail Events"},
         )
@@ -1198,18 +1211,18 @@ def page_overview(api_url: str) -> None:
             x="risk_score",
             nbins=25,
             color="Status",
-            color_discrete_map={"Normal": "#38bdf8", "Anomalous": "#f43f5e"},
+            color_discrete_map={"Normal": "#2563eb", "Anomalous": "#f43f5e"},
             title="Risk Score Distribution",
             labels={"risk_score": "Risk Score (0-100)", "count": "Window Count"},
         )
         fig_hist.add_vline(
             x=result["threshold"],
             line_dash="dash",
-            line_color="#f59e0b",
+            line_color="#d97706",
             line_width=2,
             annotation_text=f"Threshold ({result['threshold']})",
             annotation_position="top right",
-            annotation_font_color="#fcd34d",
+            annotation_font_color="#b45309",
         )
         fig_hist.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
         st.plotly_chart(fig_hist, width="stretch")
@@ -1229,7 +1242,7 @@ def page_overview(api_url: str) -> None:
             x="identity",
             y="max_risk",
             color="anomalies",
-            color_continuous_scale=["#38bdf8", "#f59e0b", "#f43f5e"],
+            color_continuous_scale=["#2563eb", "#f59e0b", "#f43f5e"],
             title="Peak Risk Score by Identity",
             labels={"identity": "Identity", "max_risk": "Peak Risk Score", "anomalies": "Alert Count"},
         )
@@ -1280,7 +1293,7 @@ def page_analyze(api_url: str) -> None:
             "Analyzed Windows",
             f"{summary['total_windows']:,}",
             f"{summary['unique_identities']} normalized identities",
-            accent="#38bdf8",
+            accent="#2563eb",
             icon="🪟",
         )
     with v3:
@@ -1416,7 +1429,7 @@ def page_alerts() -> None:
 
     a1, a2, a3, a4 = st.columns(4)
     with a1:
-        render_kpi_card("Total Alerts", f"{len(alerts)}", f"File: {result.get('filename', 'uploaded.json')}", "#38bdf8", "🚨")
+        render_kpi_card("Total Alerts", f"{len(alerts)}", f"File: {result.get('filename', 'uploaded.json')}", "#2563eb", "🚨")
     with a2:
         render_kpi_card("High Severity", f"{high_cnt}", "Immediate investigation", "#f43f5e", "🔴")
     with a3:
@@ -1524,7 +1537,7 @@ def page_alerts() -> None:
             f"""
             <div class="sentinel-card">
                 <div class="sentinel-card-title" style="margin-bottom:10px;">Explanation & Observed Evidence</div>
-                <p style="line-height:1.55;color:#f1f5f9;">{html.escape(str(selected_alert['explanation']))}</p>
+                <p style="line-height:1.55;color:#1e293b;">{html.escape(str(selected_alert['explanation']))}</p>
                 <p style="margin:10px 0 6px 0;"><b>Observed Signals:</b><br>{signals_html}</p>
                 <p style="margin:8px 0 4px 0;"><b>Top API Calls:</b> {html.escape(str(selected_alert['event_names_summary']))}</p>
                 <p style="margin:4px 0 0 0;"><b>Associated Event IDs:</b> {len(selected_alert['event_ids'])} record(s)</p>
@@ -1567,12 +1580,12 @@ def page_alerts() -> None:
             color_discrete_map={
                 "Error / Denied": "#f43f5e",
                 "Write / Auth": "#f59e0b",
-                "Read-Only": "#38bdf8",
+                "Read-Only": "#2563eb",
             },
             hover_data=["eventSource", "sourceIPAddress", "awsRegion", "errorCode"],
             title=f"Event Timeline for {selected_alert['identity']} ({selected_alert['window_start']})",
         )
-        fig_ev.update_traces(marker=dict(size=12, line=dict(width=1, color="#0f172a")))
+        fig_ev.update_traces(marker=dict(size=12, line=dict(width=1, color="#ffffff")))
         fig_ev.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
         st.plotly_chart(fig_ev, width="stretch")
 
@@ -1624,7 +1637,7 @@ def page_model_comparison(api_url: str) -> None:
     # Highlight KPI Row for the 3 models
     m1, m2, m3 = st.columns(3)
     for col, key, accent, icon in [
-        (m1, "heuristic_rules", "#38bdf8", "📏"),
+        (m1, "heuristic_rules", "#2563eb", "📏"),
         (m2, "isolation_forest", "#f59e0b", "🌲"),
         (m3, "random_forest", "#10b981", "🎯"),
     ]:
@@ -1674,7 +1687,7 @@ def page_model_comparison(api_url: str) -> None:
         y="Score",
         color="Model",
         barmode="group",
-        color_discrete_sequence=["#38bdf8", "#f59e0b", "#10b981"],
+        color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
         title="Classification Metrics Comparison (Test Split)",
         range_y=[0, 1.08],
     )
@@ -1726,7 +1739,7 @@ def page_model_comparison(api_url: str) -> None:
             color="Model",
             barmode="group",
             text="Detected",
-            color_discrete_sequence=["#38bdf8", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
             title="Scenario Recall (Incident-Level)",
             range_y=[0, 1.18],
         )
@@ -1752,7 +1765,7 @@ def page_model_comparison(api_url: str) -> None:
             y="FPR",
             color="Model",
             barmode="group",
-            color_discrete_sequence=["#38bdf8", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
             title="False Positive Rate per Identity (Benign Test Windows)",
         )
         fig_fpr.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1782,7 +1795,7 @@ def page_model_comparison(api_url: str) -> None:
             y="Delay (min)",
             color="Model",
             points="all",
-            color_discrete_sequence=["#38bdf8", "#f59e0b", "#10b981"],
+            color_discrete_sequence=["#2563eb", "#f59e0b", "#10b981"],
             title="Detection Delay Distribution (Detected Incidents Only)",
         )
         fig_delay.update_layout(**PLOTLY_LAYOUT_DEFAULTS)
@@ -1807,10 +1820,10 @@ def page_about() -> None:
     with s1:
         st.markdown(
             """
-            <div class="sentinel-card" style="border-top:3px solid #f43f5e;">
+            <div class="sentinel-card" style="border-top:2px solid #dc2626;">
                 <div class="sentinel-card-title">Scenario 1</div>
-                <h4 style="margin:4px 0 8px 0;color:#f8fafc;">Privilege Escalation</h4>
-                <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.5;">
+                <h4 style="margin:4px 0 8px 0;color:#0f172a;">Privilege Escalation</h4>
+                <p style="font-size:0.86rem;color:#475569;line-height:1.5;">
                     Unexpected IAM policy attachments (<code>AdministratorAccess</code>), inline policy updates,
                     policy version changes, or role trust modifications.
                 </p>
@@ -1821,10 +1834,10 @@ def page_about() -> None:
     with s2:
         st.markdown(
             """
-            <div class="sentinel-card" style="border-top:3px solid #f59e0b;">
+            <div class="sentinel-card" style="border-top:2px solid #d97706;">
                 <div class="sentinel-card-title">Scenario 2</div>
-                <h4 style="margin:4px 0 8px 0;color:#f8fafc;">Compromised Credentials</h4>
-                <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.5;">
+                <h4 style="margin:4px 0 8px 0;color:#0f172a;">Compromised Credentials</h4>
+                <p style="font-size:0.86rem;color:#475569;line-height:1.5;">
                     An existing identity operating from an unfamiliar IP, unusual region, or off-hours timestamp
                     with elevated <code>AccessDenied</code> / login failures and broad enumeration.
                 </p>
@@ -1835,10 +1848,10 @@ def page_about() -> None:
     with s3:
         st.markdown(
             """
-            <div class="sentinel-card" style="border-top:3px solid #818cf8;">
+            <div class="sentinel-card" style="border-top:2px solid #2563eb;">
                 <div class="sentinel-card-title">Scenario 3</div>
-                <h4 style="margin:4px 0 8px 0;color:#f8fafc;">Persistence & Defense Evasion</h4>
-                <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.5;">
+                <h4 style="margin:4px 0 8px 0;color:#0f172a;">Persistence & Defense Evasion</h4>
+                <p style="font-size:0.86rem;color:#475569;line-height:1.5;">
                     Backdoor IAM user/access-key creation combined with CloudTrail logging tampering
                     (<code>StopLogging</code>, <code>UpdateTrail</code>, <code>DeleteTrail</code>).
                 </p>
@@ -1856,8 +1869,8 @@ def page_about() -> None:
                 f"""
                 <div class="sentinel-card" style="border-left:3px solid {info['accent']};">
                     <div class="sentinel-card-title" style="color:{info['accent']};">{html.escape(info['tag'])}</div>
-                    <h4 style="margin:4px 0 8px 0;color:#f8fafc;">{html.escape(METHOD_LABELS_FALLBACK[key])}</h4>
-                    <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.5;">{html.escape(info['desc'])}</p>
+                    <h4 style="margin:4px 0 8px 0;color:#0f172a;">{html.escape(METHOD_LABELS_FALLBACK[key])}</h4>
+                    <p style="font-size:0.86rem;color:#475569;line-height:1.5;">{html.escape(info['desc'])}</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -1951,7 +1964,7 @@ def main() -> None:
         active = st.session_state.get("analysis_result")
         if active:
             anom_cnt = active["summary"]["anomalies_detected"]
-            anom_color = "#f87171" if anom_cnt > 0 else "#34d399"
+            anom_color = "#dc2626" if anom_cnt > 0 else "#059669"
             st.markdown(
                 f"""
                 <div class="sidebar-session-box">
