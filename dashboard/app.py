@@ -31,11 +31,11 @@ STATE_FILE = Path(tempfile.gettempdir()) / "cloudtrail_sentinel_dashboard_state.
 
 PAGES = ["Overview", "Analyze Logs", "Security Alerts", "Model Comparison", "About"]
 PAGE_ICONS = {
-    "Overview": "📊",
-    "Analyze Logs": "🔎",
-    "Security Alerts": "🚨",
-    "Model Comparison": "📈",
-    "About": "🛡️",
+    "Overview": "",
+    "Analyze Logs": "",
+    "Security Alerts": "",
+    "Model Comparison": "",
+    "About": "",
 }
 PAGE_SLUGS = {
     "Overview": "overview",
@@ -47,7 +47,7 @@ PAGE_SLUGS = {
 SLUG_TO_PAGE = {v: k for k, v in PAGE_SLUGS.items()}
 
 SEVERITY_COLORS = {
-    "High": "#f43f5e",
+    "High": "#ef4444",
     "Medium": "#f59e0b",
     "Low": "#10b981",
 }
@@ -72,7 +72,7 @@ METHOD_META = {
     "heuristic_rules": {
         "tag": "Rule-Based",
         "desc": "Transparent weighted security rules with explicit per-rule scoring and explanations.",
-        "accent": "#38bdf8",
+        "accent": "#3b82f6",
     },
 }
 
@@ -85,35 +85,34 @@ SAMPLE_DESCRIPTIONS = {
 
 SAMPLE_SHORT = {
     "mixed_activity.json": ("Mixed Activity", "Routine + edge-case benign + 3 attacks", "#f59e0b"),
-    "privilege_escalation_demo.json": ("Privilege Escalation", "Focused IAM privilege change demo", "#fb7185"),
-    "suspicious_activity.json": ("Suspicious Activity", "Concentrated multi-stage IAM attacks", "#f43f5e"),
+    "privilege_escalation_demo.json": ("Privilege Escalation", "Focused IAM privilege change demo", "#ef4444"),
+    "suspicious_activity.json": ("Suspicious Activity", "Concentrated multi-stage IAM attacks", "#ef4444"),
     "normal_activity.json": ("Normal Activity", "Benign baseline + authorized admin bursts", "#10b981"),
 }
 
 PLOTLY_LAYOUT_DEFAULTS = dict(
     paper_bgcolor="rgba(0, 0, 0, 0)",
-    plot_bgcolor="rgba(17, 19, 26, 0.72)",
-    font=dict(family="Plus Jakarta Sans, Inter, system-ui, sans-serif", color="#d4d4d8", size=12),
-    title_font=dict(family="Space Grotesk, Plus Jakarta Sans, sans-serif", color="#fafafa", size=16),
-    margin=dict(l=24, r=24, t=70, b=36),
+    plot_bgcolor="rgba(0, 0, 0, 0)",
+    font=dict(family="Inter, system-ui, -apple-system, sans-serif", color="#9ca3af", size=12),
+    title_font=dict(family="Inter, system-ui, -apple-system, sans-serif", color="#f9fafb", size=14),
+    title_x=0.01,
+    margin=dict(l=16, r=16, t=60, b=28),
     legend=dict(
         orientation="h",
         yanchor="bottom",
-        y=1.04,
+        y=1.02,
         xanchor="right",
         x=1,
-        bgcolor="rgba(24, 24, 27, 0.75)",
-        bordercolor="rgba(161, 161, 170, 0.16)",
-        borderwidth=1,
-        font=dict(size=11, color="#e4e4e7"),
+        bgcolor="rgba(0, 0, 0, 0)",
+        font=dict(size=11, color="#d1d5db"),
     ),
     hoverlabel=dict(
-        bgcolor="#18181b",
-        bordercolor="#10b981",
-        font=dict(family="Plus Jakarta Sans, Inter, sans-serif", size=12, color="#fafafa"),
+        bgcolor="#111827",
+        bordercolor="#374151",
+        font=dict(family="Inter, system-ui, sans-serif", size=12, color="#f9fafb"),
     ),
-    xaxis=dict(gridcolor="rgba(255, 255, 255, 0.06)", zerolinecolor="rgba(255, 255, 255, 0.14)"),
-    yaxis=dict(gridcolor="rgba(255, 255, 255, 0.06)", zerolinecolor="rgba(255, 255, 255, 0.14)"),
+    xaxis=dict(showgrid=False, zeroline=False, linecolor="rgba(255,255,255,0.08)"),
+    yaxis=dict(gridcolor="rgba(255, 255, 255, 0.06)", zeroline=False),
 )
 
 
@@ -243,517 +242,457 @@ def apply_pending_actions() -> None:
 # STYLING & UI COMPONENTS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Apply distinctive Obsidian Carbon + Emerald/Violet executive SOC design."""
+    """Apply clean, restrained enterprise security platform styling (Datadog / Wiz / Linear aesthetic)."""
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-        @keyframes pulseEmerald {
-            0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.80); }
-            70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.00); }
+        @keyframes pulseLive {
+            0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+            70%  { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.00); }
             100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.00); }
         }
 
         html, body, [class*="css"] {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
             -webkit-font-smoothing: antialiased;
-        }
-        h1, h2, h3, .page-title, .sentinel-card-value, .sidebar-brand-title {
-            font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
         }
         code, pre, .mono {
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
         }
 
-        /* Distinct Obsidian Carbon Backdrop with Emerald & Violet Ambient Lighting */
-        .stApp {
-            background-color: #09090b;
-            background-image:
-                radial-gradient(900px 460px at 8% -5%, rgba(16, 185, 129, 0.16), transparent 60%),
-                radial-gradient(850px 460px at 92% 0%, rgba(139, 92, 246, 0.17), transparent 58%),
-                radial-gradient(650px 350px at 50% 105%, rgba(6, 182, 212, 0.09), transparent 60%),
-                radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-            background-size: auto, auto, auto, 26px 26px;
-            color: #f4f4f5;
+        /* Hide stock Streamlit chrome so it looks like a real enterprise web app */
+        #MainMenu, footer, [data-testid="stDeployButton"], [data-testid="stDecoration"] {
+            display: none !important;
         }
-
-        .block-container {
-            padding-top: 1.4rem !important;
-            padding-bottom: 3.4rem !important;
-            max-width: 1460px;
-        }
-
-        /* Clean Minimal Header */
         [data-testid="stHeader"] {
-            background: rgba(9, 9, 11, 0.72);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        [data-testid="stToolbar"] {
-            opacity: 0.40;
-            transition: opacity 0.2s ease;
-        }
-        [data-testid="stToolbar"]:hover {
-            opacity: 1;
+            background: rgba(9, 13, 22, 0.85) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1e293b;
+            height: 3.1rem;
         }
 
-        /* Custom Dark Scrollbar */
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        /* Calm, Authoritative Enterprise Dark Slate Canvas */
+        .stApp {
+            background-color: #090d16;
+            color: #e5e7eb;
+        }
+        .block-container {
+            padding-top: 2.0rem !important;
+            padding-bottom: 3.5rem !important;
+            padding-left: 2.4rem !important;
+            padding-right: 2.4rem !important;
+            max-width: 1420px;
+        }
 
-        /* Modern SaaS Carbon Sidebar — Hidden Radio Circles! */
+        /* Minimalist Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+        /* Professional Enterprise Sidebar */
         [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0d0e14 0%, #09090d 100%);
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 6px 0 32px rgba(0, 0, 0, 0.55);
+            background-color: #0d1320 !important;
+            border-right: 1px solid #1e293b !important;
+        }
+        [data-testid="stSidebar"] > div:first-child {
+            padding-top: 1.25rem;
+        }
+        .nav-section-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #6b7280;
+            margin: 14px 4px 8px 4px;
         }
         [data-testid="stSidebar"] .stRadio > div {
-            gap: 0.45rem;
+            gap: 2px;
         }
         [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label > div:first-child {
             display: none !important;
         }
         [data-testid="stSidebar"] .stRadio label {
-            background: rgba(24, 24, 27, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 0.72rem 1.0rem !important;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 0.56rem 0.85rem !important;
             width: 100%;
-            transition: all 0.20s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.875rem !important;
+            font-weight: 500;
+            color: #9ca3af !important;
+            transition: background 0.14s ease, color 0.14s ease;
             cursor: pointer;
-            font-weight: 600;
-            color: #a1a1aa !important;
         }
         [data-testid="stSidebar"] .stRadio label:hover {
-            background: rgba(16, 185, 129, 0.10);
-            border-color: rgba(16, 185, 129, 0.40);
-            color: #fafafa !important;
-            transform: translateX(3px);
+            background: rgba(255, 255, 255, 0.04);
+            color: #f3f4f6 !important;
         }
         [data-testid="stSidebar"] .stRadio label:has(input:checked) {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(139, 92, 246, 0.16) 100%) !important;
-            border: 1px solid rgba(16, 185, 129, 0.65) !important;
-            border-left: 4px solid #10b981 !important;
+            background: rgba(59, 130, 246, 0.13) !important;
+            border: 1px solid rgba(59, 130, 246, 0.28) !important;
             color: #ffffff !important;
-            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.20);
-            font-weight: 700;
+            font-weight: 600;
         }
 
-        /* Brand Header Card with Neon Accent */
+        /* Clean Vector Logo Lockup */
         .sidebar-brand {
-            background: linear-gradient(140deg, #131520 0%, #0d1018 100%);
-            border: 1px solid rgba(16, 185, 129, 0.32);
-            border-radius: 16px;
-            padding: 16px 16px;
-            margin-bottom: 18px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-            position: relative;
-            overflow: hidden;
-        }
-        .sidebar-brand::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6);
-        }
-        .sidebar-brand-title {
-            font-size: 1.24rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #ffffff;
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 11px;
+            padding: 6px 4px 16px 4px;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 10px;
         }
-        .sidebar-brand-sub {
-            font-size: 0.74rem;
-            color: #a1a1aa;
-            margin-top: 5px;
-        }
-        .sidebar-brand-tag {
-            display: inline-block;
-            margin-top: 9px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.10em;
-            text-transform: uppercase;
-            background: rgba(16, 185, 129, 0.14);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-        }
-
-        /* Status Pills */
-        .status-pill {
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border: 1px solid rgba(96, 165, 250, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 0.78rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+        }
+        .sidebar-brand-title {
+            font-size: 0.98rem;
             font-weight: 700;
-            letter-spacing: 0.03em;
+            letter-spacing: -0.02em;
+            color: #f9fafb;
+            line-height: 1.2;
+        }
+        .sidebar-brand-sub {
+            font-size: 0.72rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        /* Status Indicator */
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 500;
             width: 100%;
         }
         .status-online {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.12));
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            box-shadow: 0 0 22px rgba(16, 185, 129, 0.15);
+            background: rgba(16, 185, 129, 0.08);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.24);
         }
         .status-online .status-dot {
-            animation: pulseEmerald 2.0s infinite;
+            animation: pulseLive 2.4s infinite;
         }
         .status-offline {
-            background: rgba(244, 63, 94, 0.16);
-            color: #fda4af;
-            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: rgba(239, 68, 68, 0.10);
+            color: #fecaca;
+            border: 1px solid rgba(239, 68, 68, 0.28);
         }
         .status-dot {
-            width: 9px;
-            height: 9px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             display: inline-block;
+            flex-shrink: 0;
         }
 
-        /* Executive Command Center Hero Banner */
+        /* Clean Executive Page Header (Linear / Stripe style — zero bulky box) */
         .page-hero {
-            background: linear-gradient(125deg, #131520 0%, #101422 52%, #151226 100%);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-left: 4px solid #10b981;
-            border-radius: 18px;
-            padding: 24px 28px;
+            padding: 0 0 18px 0;
             margin-bottom: 22px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-        }
-        .page-hero::after {
-            content: "";
-            position: absolute;
-            top: -50px; right: -40px;
-            width: 240px; height: 240px;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, transparent 70%);
-            pointer-events: none;
+            border-bottom: 1px solid #1e293b;
         }
         .page-eyebrow {
-            display: inline-block;
-            font-size: 0.70rem;
-            font-weight: 800;
+            font-size: 0.72rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: #34d399;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 999px;
-            padding: 3px 11px;
-            margin-bottom: 10px;
+            letter-spacing: 0.08em;
+            color: #60a5fa;
+            margin-bottom: 6px;
         }
         .page-title {
-            font-size: 2.05rem;
+            font-size: 1.72rem;
             font-weight: 700;
-            letter-spacing: -0.03em;
-            color: #ffffff;
+            letter-spacing: -0.025em;
+            color: #f9fafb;
             margin: 0;
-            line-height: 1.15;
+            line-height: 1.2;
         }
         .page-subtitle {
-            font-size: 0.93rem;
-            color: #a1a1aa;
-            margin-top: 8px;
+            font-size: 0.88rem;
+            color: #9ca3af;
+            margin-top: 6px;
             margin-bottom: 0;
         }
 
         /* Active Context Strip */
         .context-bar {
-            background: rgba(19, 21, 30, 0.88);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(139, 92, 246, 0.28);
-            border-radius: 14px;
-            padding: 12px 16px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 10px 14px;
             margin-bottom: 18px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
         }
         .ctx-chip {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: #18181b;
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 9px;
-            padding: 5px 12px;
-            font-size: 0.81rem;
-            color: #fafafa;
+            background: #0b101b;
+            border: 1px solid #1f2937;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.79rem;
+            color: #f3f4f6;
         }
         .ctx-chip-label {
-            color: #a78bfa;
-            font-size: 0.70rem;
-            font-weight: 800;
+            color: #6b7280;
+            font-size: 0.69rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
         }
 
-        /* Elevated Carbon KPI & Info Cards */
+        /* Crisp Enterprise Metric & Info Cards */
         .sentinel-card {
-            background: linear-gradient(160deg, #131520 0%, #0e1017 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 16px;
-            padding: 20px 22px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 18px 20px;
             margin-bottom: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.16s ease;
         }
         .sentinel-card:hover {
-            border-color: rgba(16, 185, 129, 0.45);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 38px rgba(16, 185, 129, 0.14);
+            border-color: #374151;
         }
         .kpi-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .sentinel-card-title {
-            font-size: 0.72rem;
-            font-weight: 800;
+            font-size: 0.73rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.11em;
-            color: #a1a1aa;
+            letter-spacing: 0.06em;
+            color: #9ca3af;
         }
-        .kpi-icon {
-            font-size: 1.05rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 10px;
-            width: 34px;
-            height: 34px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .kpi-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
         }
         .sentinel-card-value {
-            font-size: 2.25rem;
+            font-size: 1.95rem;
             font-weight: 700;
-            color: #ffffff;
-            line-height: 1.1;
+            color: #f9fafb;
+            line-height: 1.15;
             font-variant-numeric: tabular-nums;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.025em;
         }
         .sentinel-card-sub {
-            font-size: 0.80rem;
-            color: #a1a1aa;
-            margin-top: 8px;
+            font-size: 0.78rem;
+            color: #6b7280;
+            margin-top: 6px;
         }
 
-        /* Carbon Chart Cards */
+        /* Crisp Chart Cards */
         .stPlotlyChart {
-            background: linear-gradient(165deg, #131520 0%, #0d0f17 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 18px;
-            padding: 12px 12px 6px 12px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 14px 14px 4px 14px;
             margin-bottom: 16px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
-            transition: border-color 0.2s ease;
-        }
-        .stPlotlyChart:hover {
-            border-color: rgba(139, 92, 246, 0.38);
         }
 
-        /* Launcher & Mini Cards */
-        .launcher-panel {
-            background: linear-gradient(145deg, #131520 0%, #0e1018 100%);
-            border: 1px solid rgba(16, 185, 129, 0.30);
-            border-radius: 18px;
-            padding: 22px 24px;
-            margin-bottom: 18px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
-        }
+        /* Mini Scenario Cards */
         .mini-info-card {
-            background: #141621;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 14px;
-            padding: 15px 17px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 14px 16px;
             height: 100%;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.15s ease;
         }
         .mini-info-card:hover {
-            border-color: rgba(16, 185, 129, 0.45);
-            transform: translateY(-2px);
+            border-color: #374151;
         }
 
-        /* Section Banner */
+        /* Clean Info Callout */
         .section-banner {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.13) 0%, rgba(139, 92, 246, 0.10) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.30);
-            border-left: 4px solid #10b981;
-            padding: 14px 18px;
-            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.22);
+            border-left: 3px solid #3b82f6;
+            padding: 12px 16px;
+            border-radius: 8px;
             margin-bottom: 18px;
-            font-size: 0.90rem;
-            color: #e4e4e7;
+            font-size: 0.86rem;
+            color: #d1d5db;
         }
 
-        /* Severity & Signal Badges */
+        /* Severity & Signal Pills */
         .badge-high, .badge-medium, .badge-low {
-            padding: 4px 12px;
+            padding: 2px 9px;
             border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
+            font-weight: 600;
+            font-size: 0.71rem;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             display: inline-block;
         }
         .badge-high {
-            background: rgba(244, 63, 94, 0.20);
-            color: #fda4af;
-            border: 1px solid rgba(244, 63, 94, 0.65);
-            box-shadow: 0 0 14px rgba(244, 63, 94, 0.25);
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
         }
         .badge-medium {
-            background: rgba(245, 158, 11, 0.20);
+            background: rgba(245, 158, 11, 0.14);
             color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.65);
+            border: 1px solid rgba(245, 158, 11, 0.35);
         }
         .badge-low {
-            background: rgba(16, 185, 129, 0.20);
+            background: rgba(16, 185, 129, 0.14);
             color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.65);
+            border: 1px solid rgba(16, 185, 129, 0.35);
         }
         .signal-pill {
             display: inline-block;
-            background: rgba(139, 92, 246, 0.16);
-            border: 1px solid rgba(167, 139, 250, 0.40);
-            color: #ddd6fe;
-            border-radius: 8px;
-            padding: 3px 10px;
-            font-size: 0.75rem;
+            background: #1f2937;
+            border: 1px solid #374151;
+            color: #93c5fd;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.74rem;
             margin: 3px 5px 3px 0;
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Sidebar Active Summary Box */
+        /* Sidebar Active Analysis Box */
         .sidebar-session-box {
-            background: #131520;
-            border: 1px solid rgba(139, 92, 246, 0.28);
-            border-radius: 14px;
-            padding: 14px 15px;
-            margin-top: 12px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            padding: 12px 13px;
+            margin-top: 10px;
             margin-bottom: 12px;
-            font-size: 0.80rem;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            font-size: 0.79rem;
         }
         .sidebar-session-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 5px 0;
+            padding: 4px 0;
             gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         }
-        .sidebar-session-row:last-child {
-            border-bottom: none;
-        }
-        .sidebar-session-label {
-            color: #a1a1aa;
-            font-size: 0.74rem;
-        }
+        .sidebar-session-row:last-child { border-bottom: none; }
+        .sidebar-session-label { color: #6b7280; font-size: 0.74rem; }
         .sidebar-session-val {
-            color: #ffffff;
-            font-weight: 600;
+            color: #f3f4f6;
+            font-weight: 500;
             text-align: right;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+        .sidebar-footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid #1e293b;
+            font-size: 0.72rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
 
         /* Native Streamlit Containers, Inputs, Tables & Expanders */
         [data-testid="stVerticalBlockBorderWrapper"] {
-            background: rgba(19, 21, 32, 0.82);
-            border: 1px solid rgba(255, 255, 255, 0.09) !important;
-            border-radius: 16px !important;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            background: #111827;
+            border: 1px solid #1f2937 !important;
+            border-radius: 12px !important;
         }
         [data-testid="stDataFrame"] {
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 14px;
+            border: 1px solid #1f2937;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
         [data-testid="stExpander"] {
-            background: #131520;
-            border: 1px solid rgba(255, 255, 255, 0.09) !important;
-            border-radius: 14px !important;
-        }
-        [data-testid="stFileUploaderDropzone"] {
-            background: #141621 !important;
-            border: 1.5px dashed rgba(16, 185, 129, 0.50) !important;
-            border-radius: 14px !important;
-        }
-        .stSelectbox > div > div, .stMultiSelect > div > div, .stTextInput > div > div {
-            background-color: #18181b !important;
-            border-color: rgba(255, 255, 255, 0.14) !important;
+            background: #111827;
+            border: 1px solid #1f2937 !important;
             border-radius: 10px !important;
         }
+        [data-testid="stFileUploaderDropzone"] {
+            background: #0d1320 !important;
+            border: 1px dashed #374151 !important;
+            border-radius: 10px !important;
+        }
+        .stSelectbox > div > div, .stMultiSelect > div > div, .stTextInput > div > div {
+            background-color: #0d1320 !important;
+            border-color: #1f2937 !important;
+            border-radius: 8px !important;
+        }
 
-        /* Vibrant Emerald-Cyan Primary & Clean Carbon Secondary Buttons */
+        /* Clean Enterprise Buttons */
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%) !important;
-            border: 1px solid rgba(110, 231, 183, 0.45) !important;
+            background: #2563eb !important;
+            border: 1px solid #3b82f6 !important;
             color: #ffffff !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.02em;
-            border-radius: 12px !important;
-            padding-top: 0.58rem !important;
-            padding-bottom: 0.58rem !important;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.34);
-            transition: all 0.20s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            font-weight: 600 !important;
+            font-size: 0.86rem !important;
+            border-radius: 8px !important;
+            padding: 0.50rem 1.0rem !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            transition: background 0.15s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            filter: brightness(1.12);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.48);
+            background: #1d4ed8 !important;
         }
         .stButton > button[kind="secondary"] {
-            background: #18181b !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            color: #e4e4e7 !important;
-            font-weight: 600 !important;
-            border-radius: 12px !important;
-            transition: all 0.18s ease !important;
+            background: #111827 !important;
+            border: 1px solid #374151 !important;
+            color: #e5e7eb !important;
+            font-weight: 500 !important;
+            font-size: 0.86rem !important;
+            border-radius: 8px !important;
+            transition: border-color 0.15s ease, background 0.15s ease !important;
         }
         .stButton > button[kind="secondary"]:hover {
-            border-color: rgba(139, 92, 246, 0.65) !important;
+            border-color: #60a5fa !important;
+            background: #1f2937 !important;
             color: #ffffff !important;
-            background: rgba(139, 92, 246, 0.18) !important;
-            transform: translateY(-1px);
         }
         .stDownloadButton > button {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.24) 0%, rgba(16, 185, 129, 0.22) 100%) !important;
-            border: 1px solid rgba(167, 139, 250, 0.50) !important;
-            color: #f5f3ff !important;
-            border-radius: 12px !important;
-            font-weight: 700 !important;
-            transition: all 0.18s ease !important;
+            background: #111827 !important;
+            border: 1px solid #374151 !important;
+            color: #e5e7eb !important;
+            border-radius: 8px !important;
+            font-weight: 500 !important;
+            font-size: 0.85rem !important;
         }
         .stDownloadButton > button:hover {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.38) 0%, rgba(16, 185, 129, 0.34) 100%) !important;
+            border-color: #3b82f6 !important;
+            background: #1f2937 !important;
             color: #ffffff !important;
-            transform: translateY(-1px);
+        }
+        h3, h4, h5 {
+            color: #f3f4f6 !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.015em;
         }
         hr {
-            border-color: rgba(255, 255, 255, 0.08) !important;
-            margin: 1.25rem 0 !important;
+            border-color: #1e293b !important;
+            margin: 1.4rem 0 !important;
         }
         </style>
         """,
@@ -778,18 +717,17 @@ def render_kpi_card(
     title: str,
     value: str,
     subtitle: str = "",
-    accent: str = "#38bdf8",
+    accent: str = "#3b82f6",
     icon: str = "",
 ) -> None:
-    icon_html = f'<span class="kpi-icon">{icon}</span>' if icon else ""
     st.markdown(
         f"""
-        <div class="sentinel-card" style="border-top: 3px solid {accent};">
+        <div class="sentinel-card" style="border-top: 2px solid {accent};">
             <div class="kpi-top">
                 <div class="sentinel-card-title">{html.escape(title)}</div>
-                {icon_html}
+                <span class="kpi-dot" style="background:{accent};"></span>
             </div>
-            <div class="sentinel-card-value" style="color:{accent};">{html.escape(value)}</div>
+            <div class="sentinel-card-value">{html.escape(value)}</div>
             <div class="sentinel-card-sub">{html.escape(subtitle)}</div>
         </div>
         """,
@@ -1008,14 +946,14 @@ def render_analysis_chooser(api_url: str, *, key_prefix: str, allow_back_to_resu
             b1, b2, _ = st.columns([1.4, 1.2, 2.4])
             with b1:
                 run_clicked = st.button(
-                    "▶ Run Security Analysis",
+                    "Run Security Analysis",
                     type="primary",
                     width="stretch",
                     key=f"{key_prefix}_run_btn",
                 )
             with b2:
                 back_clicked = st.button(
-                    "← Back to Current Results",
+                    "Back to Current Results",
                     type="secondary",
                     width="stretch",
                     key=f"{key_prefix}_back_btn",
@@ -1028,7 +966,7 @@ def render_analysis_chooser(api_url: str, *, key_prefix: str, allow_back_to_resu
             b1, _ = st.columns([1.4, 3.6])
             with b1:
                 run_clicked = st.button(
-                    "▶ Run Security Analysis",
+                    "Run Security Analysis",
                     type="primary",
                     width="stretch",
                     key=f"{key_prefix}_run_btn",
@@ -1101,18 +1039,26 @@ def page_overview(api_url: str) -> None:
             allow_back_to_results=result is not None,
         )
 
-        # Quick guide cards for the 3 available datasets
+        # Quick guide cards for all 4 available datasets
         st.markdown("##### Available Demonstration Scenarios")
-        g1, g2, g3 = st.columns(3)
-        for col, fname in zip([g1, g2, g3], ["mixed_activity.json", "suspicious_activity.json", "normal_activity.json"]):
+        g_cols = st.columns(4)
+        for col, fname in zip(
+            g_cols,
+            [
+                "mixed_activity.json",
+                "privilege_escalation_demo.json",
+                "suspicious_activity.json",
+                "normal_activity.json",
+            ],
+        ):
             title, desc, color = SAMPLE_SHORT[fname]
             with col:
                 st.markdown(
                     f"""
-                    <div class="mini-info-card" style="border-left: 3px solid {color};">
-                        <div style="font-weight:700;color:#f8fafc;font-size:0.92rem;">{html.escape(title)}</div>
-                        <div class="mono" style="font-size:0.74rem;color:{color};margin:3px 0 6px 0;">{html.escape(fname)}</div>
-                        <div style="font-size:0.82rem;color:#94a3b8;">{html.escape(desc)}</div>
+                    <div class="mini-info-card" style="border-top: 2px solid {color};">
+                        <div style="font-weight:600;color:#f9fafb;font-size:0.88rem;">{html.escape(title)}</div>
+                        <div class="mono" style="font-size:0.72rem;color:#60a5fa;margin:4px 0 6px 0;">{html.escape(fname)}</div>
+                        <div style="font-size:0.80rem;color:#9ca3af;line-height:1.45;">{html.escape(desc)}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -1149,12 +1095,12 @@ def page_overview(api_url: str) -> None:
             unsafe_allow_html=True,
         )
     with bar_btn1:
-        if st.button("↺ Choose Another File / Model", type="primary", width="stretch", key="overview_switch_btn"):
+        if st.button("Switch File or Model", type="primary", width="stretch", key="overview_switch_btn"):
             st.session_state["overview_mode"] = "choose"
             save_persisted_state()
             st.rerun()
     with bar_btn2:
-        if st.button("🚨 Inspect Alerts", type="secondary", width="stretch", key="overview_to_alerts_btn"):
+        if st.button("Inspect Alerts", type="secondary", width="stretch", key="overview_to_alerts_btn"):
             st.session_state["_pending_page"] = "Security Alerts"
             st.rerun()
 
@@ -1502,7 +1448,7 @@ def page_alerts() -> None:
         ]
         csv_bytes = alerts_df[export_cols].to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="⬇ Download Alerts CSV",
+            label="Export Alerts CSV",
             data=csv_bytes,
             file_name=f"cloudtrail_alerts_{result['method']}.csv",
             mime="text/csv",
@@ -1954,10 +1900,18 @@ def main() -> None:
         st.markdown(
             """
             <div class="sidebar-brand">
-                <div class="sidebar-brand-title">🛡️ CloudTrail Sentinel</div>
-                <div class="sidebar-brand-sub">AI-Powered AWS IAM Threat Detection</div>
-                <span class="sidebar-brand-tag">EMSI SOC • Projet 13</span>
+                <div class="brand-mark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-brand-title">CloudTrail Sentinel</div>
+                    <div class="sidebar-brand-sub">AWS IAM Threat Detection</div>
+                </div>
             </div>
+            <div class="nav-section-label">Workspace</div>
             """,
             unsafe_allow_html=True,
         )
@@ -1965,20 +1919,20 @@ def main() -> None:
         page = st.radio(
             "Navigation",
             options=PAGES,
-            format_func=lambda p: f"{PAGE_ICONS[p]}  {p}",
+            format_func=lambda p: p,
             key="nav_page",
             on_change=save_persisted_state,
             label_visibility="collapsed",
         )
 
-        st.markdown("---")
+        st.markdown('<div class="nav-section-label" style="margin-top:20px;">System</div>', unsafe_allow_html=True)
         api_url = st.session_state.get("api_url", DEFAULT_API_URL)
         online, health_info = api_health(api_url)
         if online:
             st.markdown(
                 '<div class="status-pill status-online">'
                 '<span class="status-dot" style="background:#10b981;"></span>'
-                "FastAPI Backend Online"
+                "API Connected"
                 "</div>",
                 unsafe_allow_html=True,
             )
@@ -1987,8 +1941,8 @@ def main() -> None:
         else:
             st.markdown(
                 '<div class="status-pill status-offline">'
-                '<span class="status-dot" style="background:#f43f5e;"></span>'
-                "FastAPI Backend Offline"
+                '<span class="status-dot" style="background:#ef4444;"></span>'
+                "API Offline"
                 "</div>",
                 unsafe_allow_html=True,
             )
@@ -1997,11 +1951,11 @@ def main() -> None:
         active = st.session_state.get("analysis_result")
         if active:
             anom_cnt = active["summary"]["anomalies_detected"]
-            anom_color = "#f43f5e" if anom_cnt > 0 else "#10b981"
+            anom_color = "#f87171" if anom_cnt > 0 else "#34d399"
             st.markdown(
                 f"""
                 <div class="sidebar-session-box">
-                    <div class="sentinel-card-title" style="margin-bottom:6px;">Active Analysis</div>
+                    <div class="sentinel-card-title" style="margin-bottom:6px;">Active Run</div>
                     <div class="sidebar-session-row">
                         <span class="sidebar-session-label">File</span>
                         <span class="sidebar-session-val mono">{html.escape(str(active.get('filename', 'uploaded.json')))}</span>
@@ -2018,7 +1972,7 @@ def main() -> None:
                 """,
                 unsafe_allow_html=True,
             )
-            if st.button("↺ Choose Another File / Model", type="secondary", width="stretch", key="sidebar_switch_btn"):
+            if st.button("Switch File or Model", type="secondary", width="stretch", key="sidebar_switch_btn"):
                 st.session_state["_pending_page"] = "Overview"
                 st.session_state["_pending_overview_mode"] = "choose"
                 st.rerun()
@@ -2029,6 +1983,16 @@ def main() -> None:
                 key="api_url",
                 on_change=save_persisted_state,
             )
+
+        st.markdown(
+            """
+            <div class="sidebar-footer">
+                EMSI · Project 13<br>
+                Fitah Mehdi &amp; Gammal Oussama
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     api_url = st.session_state.get("api_url", DEFAULT_API_URL)
 
