@@ -318,15 +318,16 @@ def inject_custom_css() -> None:
             max-width: 1320px !important;
         }
 
-        /* Smooth Frosted-Glass Floating Top Navbar */
+        /* Smooth Frosted-Glass Floating Top Navbar — Centered Dead-Middle */
         .pro-navbar {
             position: fixed;
             top: 14px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
+            margin: 0 auto;
             width: min(1276px, calc(100vw - 2.4rem));
             height: 62px;
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid rgba(226, 232, 240, 0.90);
@@ -342,17 +343,22 @@ def inject_custom_css() -> None:
         }
         .pro-navbar-inner {
             width: 100%;
-            padding: 0 18px;
+            padding: 0 20px;
             height: 100%;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+            gap: 16px;
         }
-        .pro-nav-left {
+        .pro-nav-brand-wrap {
             display: flex;
             align-items: center;
-            gap: 26px;
+            justify-content: flex-start;
+        }
+        .pro-nav-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .pro-brand {
             display: inline-flex;
@@ -361,7 +367,7 @@ def inject_custom_css() -> None:
             text-decoration: none !important;
             color: #0f172a !important;
             font-weight: 800;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             letter-spacing: -0.025em;
             white-space: nowrap;
             transition: opacity 0.18s ease;
@@ -386,10 +392,10 @@ def inject_custom_css() -> None:
             display: flex;
             align-items: center;
             gap: 4px;
-            background: rgba(241, 245, 249, 0.72);
+            background: rgba(241, 245, 249, 0.78);
             padding: 4px;
             border-radius: 11px;
-            border: 1px solid rgba(226, 232, 240, 0.7);
+            border: 1px solid rgba(226, 232, 240, 0.75);
         }
         .pro-nav-link {
             display: inline-flex;
@@ -405,7 +411,7 @@ def inject_custom_css() -> None:
         }
         .pro-nav-link:hover {
             color: #0f172a !important;
-            background: rgba(255, 255, 255, 0.70);
+            background: rgba(255, 255, 255, 0.75);
         }
         .pro-nav-link.active {
             color: #4338ca !important;
@@ -416,6 +422,7 @@ def inject_custom_css() -> None:
         .pro-nav-right {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
             gap: 10px;
             white-space: nowrap;
         }
@@ -2014,7 +2021,7 @@ def render_top_navbar() -> tuple[str, str, bool]:
         f"""
         <header class="pro-navbar">
             <div class="pro-navbar-inner">
-                <div class="pro-nav-left">
+                <div class="pro-nav-brand-wrap">
                     <a class="pro-brand" href="?page=overview" target="_self">
                         <span class="pro-brand-mark">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2024,6 +2031,8 @@ def render_top_navbar() -> tuple[str, str, bool]:
                         </span>
                         <span>CloudTrail Sentinel</span>
                     </a>
+                </div>
+                <div class="pro-nav-center">
                     <nav class="pro-nav-links">{nav_links_html}</nav>
                 </div>
                 <div class="pro-nav-right">
